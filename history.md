@@ -1,4 +1,5 @@
 [root@ipa2 ~]# history 
+
 localectl set-locale LANG=en_US.UTF-8     
 yum install langpacks-en glibc-all-langpacks    
 yum update -y     
@@ -97,3 +98,42 @@ ipa
 ipa-replica-manage --help      
 ipa-replica-manage       
 ipa-replica-manage list 
+
+------ ipa1
+localectl set-locale LANG=en_US.UTF-8     
+yum install langpacks-en glibc-all-langpacks    
+yum update -y     
+yum install net-tools     
+yum install mc     
+systemctl status chronyd     
+chronyc sources -v     
+vi /etc/chrony.conf      
+systemctl restart chronyd     
+chronyc sources -v     
+hostnamectl set-hostname ipa1.core.idenon.com     
+vi /etc/hosts      
+yum module enable idm:DL1    
+yum distro-sync      
+yum module install idm:DL1/dns    
+systemctl stop firewalld     
+systemctl disable firewalld     
+ipa-server-install --allow-zone-overlap      
+cp /root/cacert.p12 ~ec2-user/     
+cd /etc/named/      
+vi ipa-options-ext.conf      
+
+allow-recursion { trusted_network; };
+allow-query-cache { trusted_network; };
+vi ipa-ext.conf 
+acl "trusted_network" {
+   localnets;
+   localhost;
+   234.234.234.0/24;
+   172.16.0.0/12;
+};
+
+
+   37  systemctl restart named-pkcs11
+   39  history  > ~ec2-user/history-ipa1-installed-1
+
+
