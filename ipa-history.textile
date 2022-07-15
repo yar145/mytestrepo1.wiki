@@ -117,7 +117,8 @@ yum distro-sync
 yum module install idm:DL1/dns    
 systemctl stop firewalld     
 systemctl disable firewalld     
-ipa-server-install --allow-zone-overlap      
+# ipa-server-install --allow-zone-overlap
+ipa-server-install --allow-zone-overlap --setup-kra --setup-dns      
 cp /root/cacert.p12 ~ec2-user/     
 cd /etc/named/      
 vi ipa-options-ext.conf      
@@ -134,5 +135,8 @@ acl "trusted_network" {
 };
 
 systemctl restart named-pkcs11
+systemctl stop iptables
+systemctl disable iptables
+
 
 
