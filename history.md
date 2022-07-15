@@ -124,6 +124,7 @@ vi ipa-options-ext.conf
 
 allow-recursion { trusted_network; };
 allow-query-cache { trusted_network; };
+
 vi ipa-ext.conf 
 acl "trusted_network" {
    localnets;
@@ -132,8 +133,6 @@ acl "trusted_network" {
    172.16.0.0/12;
 };
 
-
-   37  systemctl restart named-pkcs11
-   39  history  > ~ec2-user/history-ipa1-installed-1
+systemctl restart named-pkcs11
 
 
