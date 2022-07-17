@@ -172,3 +172,20 @@ Imported profile "OpenVPNUserCert"
 
 
 
+----------------------- SAN
+[Provide subjectAltName to openssl directly on the command line](https://security.stackexchange.com/questions/74345/provide-subjectaltname-to-openssl-directly-on-the-command-line)
+
+ openssl req -new -subj "/C=GB/CN=foo" \       
+           -addext "subjectAltName = DNS:foo.co.uk" \
+                  -addext "certificatePolicies = 1.2.3.4" \
+                  -newkey rsa:2048 -keyout key.pem -out req.pem
+
+openssl req -new -sha256 \
+    -key domain.key \
+    -subj "/C=US/ST=CA/O=Acme, Inc./CN=example.com" \
+    -reqexts SAN \
+    -config <(cat /etc/ssl/openssl.cnf \
+        <(printf "\n[SAN]\nsubjectAltName=DNS:example.com,DNS:www.example.com")) \
+    -out domain.csr
+
+[Procedure to create CSR with SAN](https://geekflare.com/san-ssl-certificate/)
