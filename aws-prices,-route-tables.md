@@ -81,4 +81,10 @@ AWS Client VPN connection	$0.05 per hour
 
 
 
+https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/template?stackName=near-realtime-pricing-calculator&templateURL=http://s3.amazonaws.com/concurrencylabs-cfn-templates/lambda-near-realtime-pricing/function-plus-schedule.json
+
+
+[Now you can calculate AWS cost in near real-time for your serverless applications](https://www.concurrencylabs.com/blog/calculate-near-realtime-pricing-serverless-applications/)
+
+[Concurrency Labs - AWS Price Calculator tool](https://github.com/concurrencylabs/aws-pricing-tools/blob/master/functions/calculate-near-realtime.py)
 
