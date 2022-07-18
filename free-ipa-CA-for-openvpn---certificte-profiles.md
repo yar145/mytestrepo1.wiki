@@ -189,3 +189,11 @@ openssl req -new -sha256 \
     -out domain.csr
 
 [Procedure to create CSR with SAN](https://geekflare.com/san-ssl-certificate/)
+
+## certificate profiles
+Хорошая статья об использовании certification profiles
+[User certificates and custom profiles with FreeIPA 4.2](https://frasertweedale.github.io/blog-redhat/posts/2015-08-06-freeipa-custom-certprofile.html)
+
+[V4/Certificate Profiles](https://www.freeipa.org/page/V4/Certificate_Profiles#Custom_extension_values)
+
+
