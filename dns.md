@@ -36,8 +36,10 @@ systemctl restart named-pkcs11
 
 [Understanding views in BIND 9, with examples](https://kb.isc.org/docs/aa-00851)
 
+[8.1. Configuration File (named.conf)](https://bind9.readthedocs.io/en/latest/reference.html#options-block-grammar)
+
 
 [With BIND 9 how can I match-clients in multiple views?](https://serverfault.com/questions/784576/with-bind-9-how-can-i-match-clients-in-multiple-views)
 
-
+[Configure BIND as a slave DNS server](http://www.microhowto.info/howto/configure_bind_as_a_slave_dns_server.html)
 
