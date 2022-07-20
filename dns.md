@@ -3,6 +3,10 @@
 
 [FreeDNS - Free subdomain AND domain hosting](http://freedns.afraid.org/zc.php?from=L3N1YmRvbWFpbi8=)
 
+## 12.2. /etc/named.conf
+[12.2. /etc/named.conf](https://web.mit.edu/rhel-doc/4/RH-DOCS/rhel-rg-en-4/s1-bind-namedconf.html)
+
+
 [How to Configure BIND9 as a Primary DNS Server on Ubuntu 20.04](https://serverspace.io/support/help/bind9-as-a-primary-dns-server-on-ubuntu/)
 
 [УСТАНОВКА И НАСТРОЙКА КЛИЕНТА INADYN ДЛЯ DYNDNS NOIP.COM](https://blackdiver.net/it/linux/491)
@@ -23,6 +27,7 @@ systemctl restart named-pkcs11
 [Understanding views in BIND 9, with examples](https://kb.isc.org/docs/aa-00851)
 
 
+[With BIND 9 how can I match-clients in multiple views?](https://serverfault.com/questions/784576/with-bind-9-how-can-i-match-clients-in-multiple-views)
 
 
 
