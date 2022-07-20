@@ -29,6 +29,8 @@ options {
 
 systemctl restart named-pkcs11
 
+[8.1. Configuration File (named.conf)](https://bind9.readthedocs.io/en/latest/reference.html)
+
 
 ## views in BIND 9
 
