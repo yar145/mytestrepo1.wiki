@@ -6,6 +6,14 @@
 ## 12.2. /etc/named.conf
 [12.2. /etc/named.conf](https://web.mit.edu/rhel-doc/4/RH-DOCS/rhel-rg-en-4/s1-bind-namedconf.html)
 
+Create Zone Files
+
+First, create required directories, enter:
+
+# mkdir -p /var/named/chroot/var/named/zones
+
+# chown named:named /var/named/chroot/var/named/zones
+
 
 [How to Configure BIND9 as a Primary DNS Server on Ubuntu 20.04](https://serverspace.io/support/help/bind9-as-a-primary-dns-server-on-ubuntu/)
 
