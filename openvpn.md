@@ -325,3 +325,19 @@ systemctl start openvpn-client@service
 
 `$ resolvectl status`
 
+## 2FA
+
+[How to configure OpenVPN multiple authentication method?](https://superuser.com/questions/1025034/how-to-configure-openvpn-multiple-authentication-method)
+
+[openvpn-multi-authentication-plugin](https://github.com/osenchenko/openvpn-multi-authentication-plugin)
+
+
+### Troubleshutting
+
+**Client does not reconnect after server is restarted**
+
+[https://forums.openvpn.net/viewtopic.php?t=22873](Client does not reconnect after server is restarted)
+
+EG: If the connection times out for some unknown problem then the client will exit with a fatal error if you use --user/group nobody/nogroup but not --persist-tun/key.
+
+I would recommend that you do not use --user/group nobody/nogroup & --persist-tun/key on the client until you are more familiar with how they interact with the other parts of openvpn ..
