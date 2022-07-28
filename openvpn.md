@@ -323,3 +323,5 @@ systemctl start openvpn-client@service
 ## update-systemd-resolved
 [update-systemd-resolved](https://github.com/jonathanio/update-systemd-resolved/blob/master/README.md#usage)
 
+`$ resolvectl status`
+
