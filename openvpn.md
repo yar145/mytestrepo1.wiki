@@ -318,3 +318,8 @@ systemctl enable openvpn-server@
 
 systemctl start openvpn-server@service
 systemctl start openvpn-client@service
+
+
+## update-systemd-resolved
+[update-systemd-resolved](https://github.com/jonathanio/update-systemd-resolved/blob/master/README.md#usage)
+
