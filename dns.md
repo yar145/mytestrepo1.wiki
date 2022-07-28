@@ -43,3 +43,21 @@ systemctl restart named-pkcs11
 
 [Configure BIND as a slave DNS server](http://www.microhowto.info/howto/configure_bind_as_a_slave_dns_server.html)
 
+
+
+### Round-Robin DNS
+
+[DNS Shuffle Records and Round-Robin (DNS RR)](http://etutorials.org/Networking/Integrated+cisco+and+unix+network+architectures/Chapter+12.+Designing+for+High+Availability/DNS+Shuffle+Records+and+Round-Robin+DNS+RR/)
+
+methods:
+* Shuffle? Only one address at any given time from a list of address candidates is presented to the resolver (not possible in BIND, but with commercial load balancers).
+
+* SRV records? An added weight integer specifically describes the ordering (weighted DNS RR). This requires application support, however.
+
+* Sortlists (Example 12-3)? This refers to sorting of all address pools according to the source address of the querying resolver. For a detailed discussion, consult the BIND documentation at http://www.isc.org/products/BIND/.
+
+* Rrset order (Example 12-4)? When a DNS response contains multiple records, it might be useful to configure the order in which the records are placed into the response (shuffle, cyclic round-robin, user-defined).
+
+[10.7. Round Robin Load Distribution](https://docstore.mik.ua/orelly/networking_2ndEd/dns/ch10_07.htm)
+
+options { rrset-order { type A name "*.movie.edu" order cyclic; }; };
