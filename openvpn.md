@@ -341,3 +341,16 @@ systemctl start openvpn-client@service
 EG: If the connection times out for some unknown problem then the client will exit with a fatal error if you use --user/group nobody/nogroup but not --persist-tun/key.
 
 I would recommend that you do not use --user/group nobody/nogroup & --persist-tun/key on the client until you are more familiar with how they interact with the other parts of openvpn ..
+
+PUSH_REQUEST_INTERVAL
+
+[Small delay on authentication. #14](https://github.com/fac/auth-script-openvpn/issues/14)
+
+works like this:
+
+Client -> Sends auth details.
+Server -> Server initiates the deferred auth mechanism (creates auth_control_file) and moves on.
+Client -> Sends PUSH_REQUEST to check status on the auth.
+Server checks the auth_control_file and if its updated by the background process sends the auth status to client (success or failed). Otherwise doesn't reply anything and moves on (just like the step 2).
+If client gets the auth status = all good. Otherwise client waits for PUSH_REQUEST_INTERVAL (by default 5 seconds in src/openvpn/common.h) and sends another PUSH_REQUEST (back to step 3).
+So as you can see the delay on re-checking the auth status is determined by the client OpenVPN and not the server which does it only when the client asks for it. If the background process updates the auth_control_file by the time client sends the first PUSH_REQUEST, the authentication is almost instantaneous. 
