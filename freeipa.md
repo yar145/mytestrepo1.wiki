@@ -207,5 +207,20 @@ ipa topologysegment-find ca
 [domain/example.com]
 ipa_server = ipa1.example.com, ipa2.example.com, _srv_
 
+**SSSD and SUDO integration**
+Configuring SSSD to cache SUDO rules
+[SSSD and SUDO integration](https://www.freeipa.org/images/7/77/Freeipa30_SSSD_SUDO_Integration.pdf)
+How SSSD caches rules
+● Keeping cached rules consistent with LDAP is
+critical
+● SSSD performs three types of updates:
+● Full refresh
+● Smart refresh
+● Rules refresh
+● SSSD stores all rules that apply to the machine
+
+![image](https://user-images.githubusercontent.com/103827443/189065490-e9478fc7-8f45-4547-9e7e-fd2034a77120.png)
 
 
+## Modifying sudo Rules
+[Modifying sudo Rules](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/linux_domain_identity_authentication_and_policy_guide/modify-sudo-rules)
