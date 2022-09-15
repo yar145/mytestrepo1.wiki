@@ -224,3 +224,34 @@ critical
 
 ## Modifying sudo Rules
 [Modifying sudo Rules](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/linux_domain_identity_authentication_and_policy_guide/modify-sudo-rules)
+
+
+
+## ldaps_with_freeipa
+
+[LDAPS with FreeIPA?](https://www.reddit.com/r/selfhosted/comments/pflpgg/ldaps_with_freeipa/)
+
+I was able to figure out my issue, thanks to your good summary!
+
+I first was able to get a ldapsearch query working with SSL/TLS by installing the IPA server's /etc/ipa/ca.crt file on my test machine. (Though for ldaps I had to turn off name verification, or it would hang for some reason.)
+
+With Keycloak, I had to generate a keystore from the IPA server's certificate and update the configuration in /opt/jboss/keycloak/standalone/configuration/standalone-ha.xml by adding another SPA to the list of defined SPA's. Their [documentation](https://wjw465150.gitbooks.io/keycloak-documentation/content/server_admin/topics/user-federation/ldap.html) could have been a bit clearer with this part.
+
+This got it to work with LDAPS, though for some reason it's not working with StartTLS (I thought I got it to work once, but when I restarted the container it didn't), but at least now I have an encrypted connection.
+
+[ldapsearch Fails to Connect With LDAP Server With "TLS already started" Error](https://access.redhat.com/solutions/459683)
+ldapsearch should not be initiated with ldaps and start_tls both, Use either -ZZ or use ldaps://fqdn.of.server
+
+Try secure ldap (ldaps://)
+
+[Raw](https://access.redhat.com/solutions/459683#)
+**$ ldapsearch -x -H ldaps://fqdn -b "dc=example,dc=com"**
+or start TLS
+
+[Raw](https://access.redhat.com/solutions/459683#)
+**$ ldapsearch -x -ZZ -h ldap://fqdn -b "dc=example,dc=com"**
+Root Cause
+STARTTLS and SSL connections cannot be used at the same time.
+
+STARTTLS is an extension to plain text communication protocols, which offers a way to upgrade a plain text connection to an encrypted (TLS or SSL) connection instead of using a separate port for encrypted communication. It is defined in http://tools.ietf.org/html/rfc2830
+
