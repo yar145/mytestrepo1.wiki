@@ -3,3 +3,43 @@ obtain a list of deleted files which are still held open by applications:
 lsof | egrep "deleted|COMMAND"
 
 https://access.redhat.com/solutions/2316
+
+
+## systemd
+
+[Manage startup using systemd](https://opensource.com/article/20/5/manage-startup-systemd)
+
+## Использование таймеров systemd вместо заданий cron
+
+[Использование таймеров systemd вместо заданий cron](https://habr.com/ru/company/ruvds/blog/512868/)
+
+systemctl status *timer
+
+ Создадим unit-файл с именем myMonitor.service в папке /etc/systemd/system. Он не обязательно должен быть исполняемым.
+
+# This service unit is for testing timer units
+# By David Both
+# Licensed under GPL V2
+#
+
+[Unit]
+Description=Logs system statistics to the systemd journal
+Wants=myMonitor.timer
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/free
+
+[Install]
+WantedBy=multi-user.target
+
+Этот файл, пожалуй, можно назвать простейшим файлом конфигурации сервиса. Теперь давайте проверим его состояние и протестируем его для того чтобы убедиться в том, что он работает так, как ожидается.
+
+[root@testvm1 system]# systemctl status myMonitor.service
+● myMonitor.service - Logs system statistics to the systemd journal
+     Loaded: loaded (/etc/systemd/system/myMonitor.service; disabled; vendor preset: disabled)
+     Active: inactive (dead)
+[root@testvm1 system]# systemctl start myMonitor.service
+[root@testvm1 system]#
+
+А почему ничего не выводится в консоль? Дело в том, что по умолчанию стандартный вывод (stdout) от программ, запускаемых systemd с помощью unit-файлов сервисов, перенаправляется в журнал systemd. Благодаря этому, по крайней мере, до тех пор, пока соответствующие записи существуют, эти записи можно проанализировать. Заглянем в журнал и поищем записи, относящиеся к нашему сервису и к дню, когда мы проводили испытания. Соответствующая команда будет выглядеть так: journalctl -S today -u myMonitor.service. Ключ -S — это сокращённый вариант --since. Он позволяет указывать временной период, за который утилита journalctl ищет записи. 
