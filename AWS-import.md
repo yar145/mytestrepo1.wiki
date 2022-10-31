@@ -8,3 +8,5 @@ Move on-premises data to AWS for migrations or ongoing workflows
 
 [Make an Amazon EBS volume available for use on Linux](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html)
 
+[AWS Application Migration Service](https://eu-central-1.console.aws.amazon.com/mgn/home?region=eu-central-1#/welcome)
+
