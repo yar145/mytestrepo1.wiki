@@ -10,3 +10,6 @@ Move on-premises data to AWS for migrations or ongoing workflows
 
 [AWS Application Migration Service](https://eu-central-1.console.aws.amazon.com/mgn/home?region=eu-central-1#/welcome)
 
+[How to migrate on-premises workloads with AWS Application Migration Service](https://aws.amazon.com/blogs/publicsector/how-migrate-on-premises-workloads-aws-application-migration-service/)
+
+[AWS Server Migration Service FAQs](https://aws.amazon.com/server-migration-service/faqs/)
