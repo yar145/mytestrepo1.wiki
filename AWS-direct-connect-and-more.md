@@ -24,3 +24,14 @@ One of the main use cases for private IP VPN over AWS Direct Connect is helping 
 ![image](https://user-images.githubusercontent.com/103827443/190352058-3cbba367-be34-400a-9cb5-0db3329bb972.png)
 
 
+## Detail instruction 
+
+[Introducing AWS Site-to-Site VPN Private IP VPNs](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-site-to-site-vpn-private-ip-vpns/)
+
+[AWS Site-to-Site VPN introduces Private IP VPNs for enhanced security and privacy](https://aws.amazon.com/about-aws/whats-new/2022/06/aws-site-vpn-introduces-private-ip-security-privacy/)
+
+[AWS Site-to-Site VPN logs](https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html)
+
+[Private IP VPN with AWS Direct Connect](https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html)
+
+
