@@ -3,9 +3,10 @@
 
 mkdir /etc/nginx/certs
 
-chmod 750 certs
+chmod 750 /etc/nginx/certs
 
-cd certs
+
+cd /etc/nginx/certs
 
 openssl req -newkey rsa:2048 -nodes -keyout zabbix.key -x509 -days 3650 -out zabbix.crt -subj "/CN=bazix"
 
