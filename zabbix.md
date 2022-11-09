@@ -35,3 +35,15 @@ server {
 
 nginx -t
 systemctl restart nginx
+
+
+
+---------------------
+initdb -D  /opt/lib/pgsql/13/data --encoing UTF8 
+/usr/pgsql-13/bin/pg_ctl -D /opt/lib/pgsql/13/data -l logfile start
+
+
+ blkid /dev/nvme1n1p1
+ vi /etc/fstab 
+
+
