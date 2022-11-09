@@ -36,14 +36,28 @@ server {
 nginx -t
 systemctl restart nginx
 
+----------------------------------------
+ blkid /dev/nvme1n1p1
+ vi /etc/fstab 
 
+
+dnf module disable postgresql
+dnf install https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+ yum update -y
+[root@zabbix ~]# dnf --repo pgdg13 install postgresql13-server postgresql13 
+
+[root@zabbix ~]# chown -R postgres.postgres /opt/lib/pgsql
+[root@zabbix ~]# chmod -R 700 /opt/lib/pgsql
+
+
+[root@zabbix ~]# su postgres
 
 ---------------------
-initdb -D  /opt/lib/pgsql/13/data --encoing UTF8 
+/usr/pgsql-13/bin/initdb -D /opt/lib/pgsql/13/data --encoding UTF8
+cd /tmp
 /usr/pgsql-13/bin/pg_ctl -D /opt/lib/pgsql/13/data -l logfile start
 
 
- blkid /dev/nvme1n1p1
- vi /etc/fstab 
+
 
 
