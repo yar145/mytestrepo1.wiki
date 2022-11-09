@@ -33,9 +33,17 @@ server {
 	ssl_certificate_key 	 /etc/nginx/certs/zabbix.key;
 
 
+ vi /etc/nginx/nginx.conf
+   server {
+        #listen       80 default_server;
+        #listen       [::]:80 default_server;
+        #server_name  _;
+
 
 nginx -t
 systemctl restart nginx
+
+
 
 ----------------------------------------
  blkid /dev/nvme1n1p1
