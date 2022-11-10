@@ -1,53 +1,25 @@
-## HTTPS by NGNX
 
-
-mkdir /etc/nginx/certs
-
-chmod 750 /etc/nginx/certs
-
-
-cd /etc/nginx/certs
-
-openssl req -newkey rsa:2048 -nodes -keyout zabbix.key -x509 -days 3650 -out zabbix.crt -subj "/CN=bazix"
-
-chmod 0400 zabbix.key
-
-chmod 0400 zabbix.crt
-
-mv /etc/nginx/conf.d/zabbix.conf    /etc/nginx/conf.d/zabbix-ssl.conf
-
-vi /etc/nginx/conf.d/zabbix.conf
-server {
-	listen 80;
-	return 301 https://$host$request_uri;
-}
-
-vi /etc/nginx/conf.d/zabbix-ssl.conf
-
-server {
-        listen          443 ssl default_server;
-        server_name     _;
-
-	ssl	on;
-	ssl_certificate		 /etc/nginx/certs/zabbix.crt;
-	ssl_certificate_key 	 /etc/nginx/certs/zabbix.key;
-
-
- vi /etc/nginx/nginx.conf
-   server {
-        #listen       80 default_server;
-        #listen       [::]:80 default_server;
-        #server_name  _;
-
-
-nginx -t
-systemctl restart nginx
-
-
-
+Zabbix 6.2, 2-nd aws volume, postgresql 13, timescaldb , ngnix
 ----------------------------------------
- blkid /dev/nvme1n1p1
- vi /etc/fstab 
+fdisk /dev/nvme1n1
+   Command (m for help): n
+   Command (m for help): p
+   Command (m for help): w
+mkfs.xfs /dev/nvme1n1p1
+
+blkid /dev/nvme1n1p1
+   /dev/nvme1n1p1: UUID="c2c27ff8-74f2-4da1-b438-6105ee00a0ae" BLOCK_SIZE="512" TYPE="xfs" PARTUUID="52d29861-01"
+
+mkdir  /opt/lib
+
+vi /etc/fstab 
+UUID=c2c27ff8-74f2-4da1-b438-6105ee00a0ae /opt/lib 		  xfs     defaults        0 2
+
+mount /opt/lib
+
+mkdir /opt/lib/pgsql
+mkdir /opt/lib/pgsql/13
+mkdir /opt/lib/pgsql/13/data
 
 
 dnf module disable postgresql
@@ -150,14 +122,14 @@ vi /opt/lib/pgsql/13/data/pg_hba.conf
 # "local" is for Unix domain socket connections only
 local   all             all                                     peer
 # IPv4 local connections:
-host    all             all             127.0.0.1/32            scram-sha-256
+host    all             all             127.0.0.1/32            md5
 # IPv6 local connections:
-host    all             all             ::1/128                 scram-sha-256
+host    all             all             ::1/128                 md5
 # Allow replication connections from localhost, by a user with the
 # replication privilege.
 local   replication     all                                     peer
-host    replication     all             127.0.0.1/32            scram-sha-256
-host    replication     all             ::1/128                 scram-sha-256
+host    replication     all             127.0.0.1/32            md5
+host    replication     all             ::1/128                 md5
 
  systemctl restart postgresql-13
 
@@ -165,6 +137,51 @@ host    replication     all             ::1/128                 scram-sha-256
  systemctl restart zabbix-server zabbix-agent nginx php-fpm
 
 
+
+## HTTPS by NGINX
+
+
+mkdir /etc/nginx/certs
+
+chmod 750 /etc/nginx/certs
+
+
+cd /etc/nginx/certs
+
+openssl req -newkey rsa:2048 -nodes -keyout zabbix.key -x509 -days 3650 -out zabbix.crt -subj "/CN=bazix"
+
+chmod 0400 zabbix.key
+
+chmod 0400 zabbix.crt
+
+mv /etc/nginx/conf.d/zabbix.conf    /etc/nginx/conf.d/zabbix-ssl.conf
+
+vi /etc/nginx/conf.d/zabbix.conf
+server {
+	listen 80;
+	return 301 https://$host$request_uri;
+}
+
+vi /etc/nginx/conf.d/zabbix-ssl.conf
+
+server {
+        listen          443 ssl default_server;
+        server_name     _;
+
+	ssl	on;
+	ssl_certificate		 /etc/nginx/certs/zabbix.crt;
+	ssl_certificate_key 	 /etc/nginx/certs/zabbix.key;
+
+
+ vi /etc/nginx/nginx.conf
+   server {
+        #listen       80 default_server;
+        #listen       [::]:80 default_server;
+        #server_name  _;
+
+
+nginx -t
+systemctl restart nginx
 
 
 
