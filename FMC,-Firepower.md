@@ -1,0 +1,1 @@
+[Use FMC and FTD Smart License Registration and Common Issues to Troubleshoot](https://www.cisco.com/c/en/us/support/docs/security/firepower-management-center/215838-fmc-and-ftd-smart-license-registration-a.html)
