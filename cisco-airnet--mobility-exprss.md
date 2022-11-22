@@ -19,3 +19,6 @@
 [Chapter: Mobility Express CLI Reference](https://www.cisco.com/c/en/us/td/docs/wireless/controller/technotes/8-2/b_Mobility_Express_Deployment_guide/b_Mobility_Express_Deployment_guide_chapter_01101.html)
 
 [Cisco Aironet 1815i Access Point Getting Started Guide](https://www.cisco.com/c/en/us/td/docs/wireless/access_point/1815/quick/guide/ap1815igetstart.html#pgfId-67617)
+
+
+[How to convert/upgrade a Cisco AiroNet 1815i from CAPWAP (Controller-based) to Mobility Express (standalone)](https://community.spiceworks.com/how_to/149424-how-to-convert-upgrade-a-cisco-aironet-1815i-from-capwap-controller-based-to-mobility-express-standalone)
