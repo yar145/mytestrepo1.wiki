@@ -9,6 +9,8 @@
 
 [mikrotik 3 isp setup merge with load balance and failover](https://www.youtube.com/watch?v=rbM7H2rGh-s&ab_channel=pcmoreen)
 
+[Подключение двух провайдеров на MikroTik](https://deps.ua/knowegable-base-ru/primery-tehnicheskih-reshenij/9352.html)
+
 [Script of automatically updating gateway address at routes](https://forum.mikrotik.com/viewtopic.php?t=139597#)
 
 [dhcp-client and Auto Gateway change script](https://forum.mikrotik.com/viewtopic.php?t=39212)
