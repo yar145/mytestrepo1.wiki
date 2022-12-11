@@ -10,3 +10,10 @@
 6) [Коротко о беспарольном доступе](https://habr.com/ru/post/331348/#t6)
 
 [SSH Essentials: Working with SSH Servers, Clients, and Keys](https://www.digitalocean.com/community/tutorials/ssh-essentials-working-with-ssh-servers-clients-and-keys)
+
+
+[Temporarily disable ssh public key authentication from client](https://serverfault.com/questions/493213/temporarily-disable-ssh-public-key-authentication-from-client)
+
+ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no admin@fmc2
+
+
