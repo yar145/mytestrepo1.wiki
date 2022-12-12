@@ -4,7 +4,9 @@
 
 [VXLAN & Linux](https://vincent.bernat.ch/en/blog/2017-vxlan-linux)
 
-[Оверлейные сети VXLAN в Linux](https://bitworks.software/2018-09-18-vxlan-and-linux.html)https://www.cisco.com/c/en/us/support/docs/ip/multicast/200791-Configuration-and-Troubleshooting-of-VxL.html
+[Оверлейные сети VXLAN в Linux](https://bitworks.software/2018-09-18-vxlan-and-linux.html)
+
+https://www.cisco.com/c/en/us/support/docs/ip/multicast/200791-Configuration-and-Troubleshooting-of-VxL.html
 
 
 Cisco
