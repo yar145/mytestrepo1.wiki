@@ -21,3 +21,5 @@ https://www.cisco.com/c/en/us/support/docs/ip/multicast/200791-Configuration-and
 [flexible vlan tag rewrite](http://ccie-in-3-months.blogspot.com/2009/06/evc-flexible-vlan-tag-rewrite.html)
 
 [ASR1000 : VxLAN Unicast mode Configuration and Verification](https://protocoholic.com/2018/05/06/asr1000-vxlan-unicast-mode-configuration-and-verification/)
+
+[Carrier Ethernet Configuration Guide, Cisco ASR 1000 Series Aggregation Services Routers](https://www.cisco.com/c/en/us/td/docs/routers/asr1000/configuration/guide/chassis/ce-xe-3s-asr1000-book/ce-xe-3s-asr1000-book_chapter_010100.html)
