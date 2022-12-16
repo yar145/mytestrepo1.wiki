@@ -23,3 +23,6 @@ https://www.cisco.com/c/en/us/support/docs/ip/multicast/200791-Configuration-and
 [ASR1000 : VxLAN Unicast mode Configuration and Verification](https://protocoholic.com/2018/05/06/asr1000-vxlan-unicast-mode-configuration-and-verification/)
 
 [Carrier Ethernet Configuration Guide, Cisco ASR 1000 Series Aggregation Services Routers](https://www.cisco.com/c/en/us/td/docs/routers/asr1000/configuration/guide/chassis/ce-xe-3s-asr1000-book/ce-xe-3s-asr1000-book_chapter_010100.html)
+
+https://content.cisco.com/chapter.sjs?uri=/searchable/chapter/content/en/us/td/docs/ios-xml/ios/cether/configuration/xe-16-6/ce-xe-16-6-book/evpn-vxlan-l3.html.xml&platform=Cisco%20ASR%201000%20Series%20Aggregation%20Services%20Routers
+
