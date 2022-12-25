@@ -67,6 +67,12 @@ ip link set up dev vxlan100
 
 [how to set vxlan tunnel as trunk? vlan mapping to vxlan vni?](https://forum.proxmox.com/threads/how-to-set-vxlan-tunnel-as-trunk-vlan-mapping-to-vxlan-vni.109735/)
 
+cisco:
+
+[Configure VXLAN Feature on Cisco IOS XE Devices](https://www.cisco.com/c/en/us/support/docs/ip/multicast/200791-Configuration-and-Troubleshooting-of-VxL.html)
+
+[Carrier Ethernet Configuration Guide, Cisco ASR 1000 Series Aggregation Services Routers](https://www.cisco.com/c/en/us/td/docs/routers/asr1000/configuration/guide/chassis/ce-xe-3s-asr1000-book/ce-xe-3s-asr1000-book_chapter_010100.html)
+
 
 clouds:
 
@@ -74,3 +80,6 @@ clouds:
 
 [How to extend your ACI Fabric to Public Cloud](https://www.ciscolive.com/c/dam/r/ciscolive/us/docs/2019/pdf/BRKACI-2690.pdf)
 
+[F5: Manual Chapter : Configuring Network Virtualization Tunnels](https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/bigip-tmos-tunnels-ipsec-13-1-0/2.html)
+
+[VXLAN on Ravello between Google and Amazon EC2](https://blog.mwpreston.net/2015/04/27/vxlan-on-ravello-between-google-and-amazon-ec2/)
