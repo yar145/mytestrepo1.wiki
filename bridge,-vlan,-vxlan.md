@@ -69,6 +69,8 @@ ip link set up dev vxlan100
 
 **Windows-----------**
 
+[Handy TCP/IP Server/Client Tools](https://sourceforge.net/projects/iptools/)
+
 [Direct bridging of Windows platform to the VXLAN](https://communities.vmware.com/t5/VMware-NSX-Discussions/Direct-bridging-of-Windows-platform-to-the-VXLAN/td-p/1805347)
 
 A Windows base open source tool UBridge has been release to allow the direct bridge of standalone Windows machine to the VXLAN without any VXLAN gateway switch.
