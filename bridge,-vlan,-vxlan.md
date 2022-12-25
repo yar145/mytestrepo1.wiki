@@ -87,6 +87,38 @@ Some other enhancements which includes VXLAN payload encryption, access/provider
 
 http://apps.e5link.com/Blog/?e=92313&d=10/22/2015&s=Extend%20your%20VXLAN%20anywhere%20over%20the%20...
 
+
+
+[ VXLAN on standalone Windows machine using head end replication feature of UBridge (Part 2)](http://apps.e5link.com/Blog/?e=92194&d=10/01/2015&s=VXLAN%20on%20standalone%20Windows%20machine%20using%20head%20end%20replication%20feature%20of%20UBridge%20(Part%202))
+
+
+To bridge a Windows’ interface to VXLAN on remote VTEP, you need to create 2 legs – one is for the Windows interface to be bridged, the other is to the VXLAN.
+
+You can refer to my [other blog for the multicast configuration](http://apps.e5link.com/blog/?e=91958&d=08/24/2015&s=Bridge%20standalone%20Windows%20PC%20to%20the%20VXLAN%20in%20VMware%20%28Part%203%29). Actually the difference is only the VXLAN leg for the HER configuration.
+The syntax is:
+
+<VNID>#V:E@<local_vtep>:<remote_vtep>[+<remote_vtep>]...[:<port>]
+
+E.g. to bridge your local loopback interface using your local VTEP address 10.10.1.33 to 2 other VTEPs with IP address 10.10.1.63 and 10.80.1.1 using UDP port 8472.  
+
+Then execute the following command:
+
+C:\>ubdg 5000#V:E@10.10.1.33:10.10.1.63+10.80.1.1:8472 5000#W:E
+
+UBridge will prompt you to select the interface to be bridged (e.g. loopback), note that DO NOT select the interface with the VTEP address.
+
+......
+......
+Then execute the UBridge on PC 10.10.1.33 (please refer to [my previous blog entry](http://apps.e5link.com/Blog/?e=92193&d=10/01/2015&s=VXLAN%20on%20standalone%20Windows%20machine%20using%20head%20end%20replication%20feature%20of%20UBridge%20%28Part%201%29) for the explanation of this command):
+
+C:\>ubdg 5000#V:E@10.10.1.33:10.10.1.63+10.80.1.1 5000#W:E
+
+Similarly, for PC 10.10.1.63:
+
+C:\>ubdg 5000#V:E@10.10.1.63:10.10.1.33+10.80.1.1 5000#W:E
+
+
+
 ## cisco:
 
 [Configure VXLAN Feature on Cisco IOS XE Devices](https://www.cisco.com/c/en/us/support/docs/ip/multicast/200791-Configuration-and-Troubleshooting-of-VxL.html)
