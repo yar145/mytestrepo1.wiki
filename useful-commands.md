@@ -9,6 +9,20 @@ https://access.redhat.com/solutions/2316
 
 [Manage startup using systemd](https://opensource.com/article/20/5/manage-startup-systemd)
 
+[How to automatically restart Linux services with Systemd](https://freshman.tech/snippets/linux/auto-restart-systemd-service/)
+
+[Unit]
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Restart=on-failure
+RestartSec=1s
+
+$ sudo systemctl daemon-reload
+
+[Set up self-healing services with systemd](Set up self-healing services with systemd)
+
 ## Использование таймеров systemd вместо заданий cron
 
 [Использование таймеров systemd вместо заданий cron](https://habr.com/ru/company/ruvds/blog/512868/)
