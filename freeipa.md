@@ -15,6 +15,8 @@
 [Logging](https://linuxguideandhints.com/el/freeipa.html#logging)
 
 
+
+
 # Extending FreeIPA
 
 [Extending the FreeIPA Server](https://www.freeipa.org/images/5/5b/FreeIPA33-extending-freeipa.pdf)
@@ -254,4 +256,59 @@ Root Cause
 STARTTLS and SSL connections cannot be used at the same time.
 
 STARTTLS is an extension to plain text communication protocols, which offers a way to upgrade a plain text connection to an encrypted (TLS or SSL) connection instead of using a separate port for encrypted communication. It is defined in http://tools.ietf.org/html/rfc2830
+
+
+## BACKUP - RESTORE
+
+[Directory Server Basics  ](https://directory.fedoraproject.org/docs/389ds/FAQ/ds-basics.html#vlv-indexes)
+
+Back Up & Restore
+The backup process takes a snapshot of the entire database and copies it to a different location. This backup can later be restored as needed. It is important to note what is different about a backup verses an export. An export just creates an LDIF file, but it does not contain the replication changelog, tombstone entries, or the replication metadata that might be present. Backups are also much faster to create and restore then trying to process a large LDIF file.
+
+Backups are located in:
+
+/var/log/dirsrv/slapd-INSTANCE/bak/
+Backup & Restore Stopped server
+# dsctl slapd-instance db2bak <backup name/directory name>
+
+# dsctl slapd-instance bak2db <backup name/directory name>
+Backup & Restore Running Server
+# dsconf slapd-instance backup create <backup name/directory name>
+
+# dsconf slapd-instance backup restore <backup name/directory name>
+
+/var/lib/dirsrv/slapd-TUTON-CF/bak
+
+
+## LDAP basics and more
+
+[OpenLDAP Software 2.4 Administrator's Guide](https://www.uvm.edu/~fcs/Doc/OpenLDAP/admin24-guide.html)
+
+[ldapwiki :Root DSE](https://ldapwiki.com/wiki/RootDSE)
+
+## LDAP PROXY
+
+[https://ldapwiki.com/wiki/RootDSE](https://backstage.forgerock.com/docs/ds/7/ldap-guide/proxied-authz.html#proxied-authz)
+
+To use proxied authorization, the proxy user must have:
+
+Permission to use the LDAP Proxy Authorization Control.
+
+Grant access to this control using an ACI with a targetcontrol list that includes the Proxy Authorization Control OID ProxiedAuthV2 (2.16.840.1.113730.3.4.18). The ACI must grant allow(read) permission to the proxy.
+
+This calls for an ACI with a target scope that includes the entry of the proxy user binding to the directory.
+
+Permission to proxy as the given authorization user.
+
+This calls for an ACI with a target scope that includes the entry of the authorization user. The ACI must grant allow(proxy) permission to the proxy.
+
+The privilege to use proxied authorization.
+
+
+
+Add ds-privilege-name: proxied-auth to the proxy's entry.
+
+freipa: Disabling Anonymous Binds
+
+[ Disabling Anonymous Binds](https://abbra.fedorapeople.org/.todo/freeipa-docs/#disabling-anon-binds)
 
