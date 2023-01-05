@@ -312,3 +312,13 @@ freipa: Disabling Anonymous Binds
 
 [ Disabling Anonymous Binds](https://abbra.fedorapeople.org/.todo/freeipa-docs/#disabling-anon-binds)
 
+
+
+## MIGRATION
+
+[Howto/Migration](https://www.freeipa.org/page/Howto/Migration)
+
+$ echo Secret123 | ipa migrate-ds --bind-dn="cn=Directory Manager" --user-container=cn=users,cn=accounts --group-container=cn=groups,cn=accounts --group-objectclass=posixgroup --user-ignore-attribute={krbPrincipalName,krbextradata,krblastfailedauth,krblastpwdchange,krblastsuccessfulauth,krbloginfailedcount,krbpasswordexpiration,krbticketflags,krbpwdpolicyreference,mepManagedEntry} --user-ignore-objectclass=mepOriginEntry --with-compat ldap://migrated.freeipa.server.test
+
+
+
