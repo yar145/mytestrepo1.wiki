@@ -57,3 +57,28 @@ WantedBy=multi-user.target
 [root@testvm1 system]#
 
 А почему ничего не выводится в консоль? Дело в том, что по умолчанию стандартный вывод (stdout) от программ, запускаемых systemd с помощью unit-файлов сервисов, перенаправляется в журнал systemd. Благодаря этому, по крайней мере, до тех пор, пока соответствующие записи существуют, эти записи можно проанализировать. Заглянем в журнал и поищем записи, относящиеся к нашему сервису и к дню, когда мы проводили испытания. Соответствующая команда будет выглядеть так: journalctl -S today -u myMonitor.service. Ключ -S — это сокращённый вариант --since. Он позволяет указывать временной период, за который утилита journalctl ищет записи. 
+
+
+
+------
+systemctl list-timers
+systemctl list-units
+
+Using systemctl and journalctl
+To start the timer:
+
+$ sudo systemctl start certbot-renewal.timer
+To enable the timer to be started on boot-up:
+
+$ sudo systemctl enable certbot-renewal.timer
+To show status information for the timer:
+
+$ systemctl status certbot-renewal.timer
+
+
+To show journal entries for the timer:
+
+$ journalctl -u certbot-renewal.service
+
+
+
