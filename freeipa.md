@@ -322,3 +322,7 @@ $ echo Secret123 | ipa migrate-ds --bind-dn="cn=Directory Manager" --user-contai
 
 
 
+## Import LDIF
+[Importing Data From an LDIF File](https://docs.oracle.com/cd/E19424-01/820-4809/ganwc/index.html)
+
+ldapmodify -a -c -D uid=hmiller,dc=example,dc=com -w - -f test.ldif
