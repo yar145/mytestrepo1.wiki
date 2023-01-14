@@ -83,13 +83,6 @@ dn_qualifier
 
 
 
-## FeeIPA migration
-[V4/FreeIPA to FreeIPA Migration](https://www.freeipa.org/page/V4/FreeIPA_to_FreeIPA_Migration)
-
-[[Freeipa-users] export users/groups from one ipa server to another](https://listman.redhat.com/archives/freeipa-users/2014-January/010658.html)
-
-ipa migrate-ds --user-container=cn=users,cn=accounts --group-container=cn=groups,cn=accounts --with-compat ldap://dr-ipa.mydomain.com:389
-
 
 # DNS
 [Backup DNS Zones](https://lists.fedorahosted.org/archives/list/freeipa-users@lists.fedorahosted.org/thread/DPC5BELJXA6YIMJNG5GLKDNCDY6EI2UT/)
@@ -313,13 +306,19 @@ freipa: Disabling Anonymous Binds
 [ Disabling Anonymous Binds](https://abbra.fedorapeople.org/.todo/freeipa-docs/#disabling-anon-binds)
 
 
+## FeeIPA migration
+[V4/FreeIPA to FreeIPA Migration](https://www.freeipa.org/page/V4/FreeIPA_to_FreeIPA_Migration)
 
-## MIGRATION
+[[Freeipa-users] export users/groups from one ipa server to another](https://listman.redhat.com/archives/freeipa-users/2014-January/010658.html)
 
 [Howto/Migration](https://www.freeipa.org/page/Howto/Migration)
 
 $ echo Secret123 | ipa migrate-ds --bind-dn="cn=Directory Manager" --user-container=cn=users,cn=accounts --group-container=cn=groups,cn=accounts --group-objectclass=posixgroup --user-ignore-attribute={krbPrincipalName,krbextradata,krblastfailedauth,krblastpwdchange,krblastsuccessfulauth,krbloginfailedcount,krbpasswordexpiration,krbticketflags,krbpwdpolicyreference,mepManagedEntry} --user-ignore-objectclass=mepOriginEntry --with-compat ldap://migrated.freeipa.server.test
 
+### id ranges
+
+[Integrate SID configuration into base IPA installers](https://freeipa.readthedocs.io/en/latest/designs/adtrust/sidconfig.html)
+[ Adjusting ID ranges manually](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/adjusting-id-ranges-manually_configuring-and-managing-idm)
 
 
 ## Import LDIF
