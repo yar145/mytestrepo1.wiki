@@ -1,5 +1,11 @@
 [ Alexander Bokovoy](https://github.com/abbra)
 
+## FreeIpa manuals
+
+[FreeIPA 4.0 FreeIPA: Identity/Policy Management , Managing Identity and Authorization Policies for Linux-Based Infrastructures](https://abbra.fedorapeople.org/.todo/freeipa-docs/#disabling-anon-binds)
+
+[ds  389: Frequently Asked Questions](https://www.port389.org/docs/389ds/FAQ/faq.html#troubleshooting)
+
 # freeipa-workshop
 [freeipa-workshop](https://github.com/abbra/freeipa-workshop)
 
@@ -272,6 +278,8 @@ Backup & Restore Running Server
 
 /var/lib/dirsrv/slapd-TUTON-CF/bak
 
+[V3/Backup and Restore](https://www.freeipa.org/page/V3/Backup_and_Restore)
+
 
 ## LDAP basics and more
 
@@ -315,9 +323,46 @@ freipa: Disabling Anonymous Binds
 
 $ echo Secret123 | ipa migrate-ds --bind-dn="cn=Directory Manager" --user-container=cn=users,cn=accounts --group-container=cn=groups,cn=accounts --group-objectclass=posixgroup --user-ignore-attribute={krbPrincipalName,krbextradata,krblastfailedauth,krblastpwdchange,krblastsuccessfulauth,krbloginfailedcount,krbpasswordexpiration,krbticketflags,krbpwdpolicyreference,mepManagedEntry} --user-ignore-objectclass=mepOriginEntry --with-compat ldap://migrated.freeipa.server.test
 
+[39.3. Migrating an LDAP Server to Identity Management](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/linux_domain_identity_authentication_and_policy_guide/mig-ldap-to-idm#:~:text=ipa%20migrate%2Dds%22-,39.3.%20Migrating%20an%20LDAP%20Server%20to%20Identity%C2%A0Management,-39.4.%20Migrating%20over)
+
+
+
+MIGRATION AND USER PRIVATE GROUPS
+[MIGRATION AND USER PRIVATE GROUPS](https://rcritten.wordpress.com/2018/09/05/migration-and-user-private-groups/)
+
+[Login failed due to an unknown reason](https://lists.fedorahosted.org/archives/list/freeipa-users@lists.fedorahosted.org/thread/4S4QQDC4FBVTA4GYWWVBPKGYN3MF4UJ6/)
+
+ldapmodify -Y GSSAPI <<EOF
+dn: uid=testuser,cn=users,cn=accounts,dc=example,dc=com
+changetype: modify
+delete: ipaNTHash
+-
+delete: objectclass
+objectclass: ipaNTUserAttrs
+-
+delete: ipaNTSecurityIdentifier
+
+dn: cn=testuser,cn=groups,cn=accounts,dc=example,dc=com
+changetype: modify
+delete: objectclass
+objectclass: ipaNTGroupAttrs
+-
+delete: ipaNTSecurityIdentifier
+EOF
+
+remarks concerning attributes to filter:
+
+dap_user_objectsid (string)
+The LDAP attribute that contains the objectSID of an LDAP user object. This is usually only necessary for ActiveDirectory servers.
+
+Default: ipaNTSecurityIdentifier for IPA, objectSID for other servers.
+([SSSD Manual pages](https://jhrozek.fedorapeople.org/sssd/1.12.2/man/sssd-ldap.5.html))
+
+
 ### id ranges
 
 [Integrate SID configuration into base IPA installers](https://freeipa.readthedocs.io/en/latest/designs/adtrust/sidconfig.html)
+
 [ Adjusting ID ranges manually](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/adjusting-id-ranges-manually_configuring-and-managing-idm)
 
 
@@ -330,4 +375,5 @@ Replication monitoring on FreeIPA
 [Replication monitoring on FreeIPA i](https://danieljamesscott.org/articles/9-articles/11-application-guides/26-freeipa-replication-monitoring.html)
 
 ldapsearch -x -h freeipa_server.example.com -b cn=config '(objectclass=nsds5replicationagreement)'
+
 
