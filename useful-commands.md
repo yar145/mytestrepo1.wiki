@@ -31,11 +31,6 @@ systemctl status *timer
 
  Создадим unit-файл с именем myMonitor.service в папке /etc/systemd/system. Он не обязательно должен быть исполняемым.
 
-# This service unit is for testing timer units
-# By David Both
-# Licensed under GPL V2
-#
-
 [Unit]
 Description=Logs system statistics to the systemd journal
 Wants=myMonitor.timer
@@ -83,3 +78,7 @@ $ journalctl -u certbot-renewal.service
 
 [Understanding Systemd Units and Unit Files](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
 
+
+# How rename user in Linux
+
+usermod -l login-name old-name
