@@ -404,6 +404,7 @@ zabbix_get -s 192.168.0.1 -k ipa.status
 (The result should be an empty line!)
 
 6) Then on the zabbix server open a new textfile template.xml and fill it with:
+
 <zabbix_export>
 <version>4.0</version>
 <date>2019-05-24T06:58:01Z</date>
