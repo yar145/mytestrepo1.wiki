@@ -128,3 +128,11 @@ ANSWER:
 echo | openssl s_client -connect server_domain_name:443 |  openssl x509 -noout -subject -dates
 
 
+
+# convert the .p12 file to CA certificate, client certificate and client private key.
+
+openssl pkcs12 -nocerts -in default.p12 -out userkey.pem
+openssl pkcs12 -nokeys -clcerts -in default.p12 -out usercert.pem
+openssl pkcs12 -nokeys -cacerts -in default.p12 -out userca.pem
+
+
