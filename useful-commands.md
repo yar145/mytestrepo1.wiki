@@ -82,3 +82,7 @@ $ journalctl -u certbot-renewal.service
 # How rename user in Linux
 
 usermod -l login-name old-name
+
+#  create  pkcs12 from certificates
+openssl pkcs12 -export -in client.crt -inkey client.key -certfile ca.crt -name MyClient -out client.p12
+
