@@ -127,6 +127,11 @@ https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Route_Tables.html
 [Configure OpenVPN to block clients by OS?](https://serverfault.com/questions/834826/configure-openvpn-to-block-clients-by-os)
 
 
+[P0f  sophisticated, purely passive traffic fingerprinting mechanisms ](https://lcamtuf.coredump.cx/p0f3/)
+
+[ nfnl_osf - load and unload os fingerprint database](https://manpages.ubuntu.com/manpages/trusty/man8/nfnl_osf.8.html)
+
+
 ## Особенности конфигурирования openvpn 
 
 **# auth-user-pass-verify**
