@@ -8,3 +8,5 @@
 
 [Starlink on Pure DC Power](https://www.offgridcto.com/2022/05/23/starlink-on-pure-dc-power/)
 
+[Starlink Firmware](https://starlinktrack.com/firmware/)
+
