@@ -26,3 +26,12 @@ https://www.cisco.com/c/en/us/support/docs/ip/multicast/200791-Configuration-and
 
 https://content.cisco.com/chapter.sjs?uri=/searchable/chapter/content/en/us/td/docs/ios-xml/ios/cether/configuration/xe-16-6/ce-xe-16-6-book/evpn-vxlan-l3.html.xml&platform=Cisco%20ASR%201000%20Series%20Aggregation%20Services%20Routers
 
+
+[why port redirection and DNAT does not work with vxlan](https://serverfault.com/questions/1074549/why-port-redirection-and-dnat-does-not-work-with-vxlan)
+
+[How to configure linux vxlans with multiple unicast endpoints](https://joejulian.name/post/how-to-configure-linux-vxlans-with-multiple-unicast-endpoints/)
+
+[Configure VXLAN Feature on Cisco IOS XE Devices](https://www.cisco.com/c/en/us/support/docs/ip/multicast/200791-Configuration-and-Troubleshooting-of-VxL.html)
+
+[Carrier Ethernet Configuration Guide, Cisco ASR 1000 Series Aggregation Services Routers](https://www.cisco.com/c/en/us/td/docs/routers/asr1000/configuration/guide/chassis/ce-xe-3s-asr1000-book/ce-xe-3s-asr1000-book_chapter_010100.html)
+
