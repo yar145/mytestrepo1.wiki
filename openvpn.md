@@ -361,3 +361,145 @@ If client gets the auth status = all good. Otherwise client waits for PUSH_REQUE
 So as you can see the delay on re-checking the auth status is determined by the client OpenVPN and not the server which does it only when the client asks for it. If the background process updates the auth_control_file by the time client sends the first PUSH_REQUEST, the authentication is almost instantaneous. 
 
 [OpenVPN Server + Monitoring on Ubuntu 20.04](https://blog.dftorres.ca/?p=348)
+
+
+[Упражнения с OpenVPN](https://klink0v.livejournal.com/654992.html)
+... Если мы хотим использовать собственные скрипты "auth-user-pass-verify" и/или "client-connect", то нужно предусмотреть RAMFS-раздел для обмена файлами между процессом OpenVPN и этими скриптами. Например, лично я в "/etc/fstab" прописываю:
+
+tmpfs /mnt/ovpn tmpfs nodev,nosuid,size=12M,uid=998,gid=998,mode=700 0 0
+Много места там не нужно: файлики совсем крохотные и удаляются автоматически сразу как только отработает скрипт. Так что 12 мегабайт — это прям по-царски, за глаза хватило бы и одного.
+
+Последний раз я всерьёз настраивал OpenVPN примерно в 2018-м году. С тех пор зарелизилась в качестве стабильной версия уже 2.5.4. В составе которой появилось множество вкусных фич, включая (но не ограничиваясь):
+
+
+поддержку ED25519-подписей в X509-сертификатах;
+
+механизм TLS-crypt-v2, который в числе прочего иногда помогает обходить некоторые DPI;
+
+management-интерфейс через UNIX-сокет, а не через TCP;
+
+TLS 1.3;
+
+драйвер WinTUN для шиндошс (windows).
+
+Теперь понадобилось снова взять эту шашку в руки. При этом в качестве "отягчающего" вводного появилось требование дополнительно проверять аккаунты пользователей об виндовую Active Directory дабы выяснить не уволился ли пациент, на имя которого был выписан X509-сертификат. А ещё меня с прошлых инсталляций забодала необходимость лапами назначать внутренние IP-адреса пользователям. Особенно когда поднимаешь на сервере параллельно два инстанса: UDPшный и TCPшный. Так что я решил этот процесс несколько автоматизировать.
+
+На туториал по OpenVPN данная заметка не претендует. Просто хочу зафиксировать для себя некоторые самые неочевидные моменты.
+
+... В стандартном Debian-овском EasyRSA файлик "vars" надо класть в "/usr/share/easy-rsa/". Тогда не надо проводить никаких дополнительных манипуляций для того, чтобы его потом "подцепить" из скриптов.
+
+... Если хочется ED25519-подписи, то в этом самом "vars" надо выставлять "EASYRSA_ALGO=ed" и "EASYRSA_CURVE="ed25519". Только еще помнить при этом, что OpenVPN ниже чем 2.5 в эти алгоритмы не умеет.
+
+... Ключи для TLS-crypt-v2 проще всего генерировать при помощи самого бинарника OpenVPN: "openvpn --genkey tls-crypt-v2-server" и "openvpn --tls-crypt-v2 server.key --genkey tls-crypt-v2-client" для серверного и клиентского соответственно. Оно выплюнет их на стандартный вывод. Серверный один на всех, клиентский у каждого может быть (и лучше если) свой.
+
+... Лично я в качестве common name сертификата использую строку типа "002-v.pupkin", где сначала идет трехзначное число от 002 до 254, которое по совместительству является последним октетом внутреннего IP-адреса. А после дефиса sAMAccountName (логин) этого же пользователя в Active Directory (AD). Таким образом, в этом common name одновременно кодируется и IP-адрес, и AD-идентификатор пользователя.
+
+... Если мы пишем в конфиг директиву "mlock", то одновременно с этим нужно либо отказаться от сброса привилегий и пускать демон от рута. Либо заранее в systemd предусмотреть "LimitMEMLOCK=128M" (например). Иначе процесс OpenVPN вывалится в Out-of-Memory при попытке подключения первого же клиента. И это не баг.
+
+... Если мы хотим использовать собственные скрипты "auth-user-pass-verify" и/или "client-connect", то нужно предусмотреть RAMFS-раздел для обмена файлами между процессом OpenVPN и этими скриптами. Например, лично я в "/etc/fstab" прописываю:
+
+tmpfs /mnt/ovpn tmpfs nodev,nosuid,size=12M,uid=998,gid=998,mode=700 0 0
+Много места там не нужно: файлики совсем крохотные и удаляются автоматически сразу как только отработает скрипт. Так что 12 мегабайт — это прям по-царски, за глаза хватило бы и одного.
+
+Мой конфиг сервера выглядит примерно следующим образом.
+
+dev tun
+local 11.11.121.212
+topology subnet
+proto udp4
+server 192.168.1.0 255.255.255.0
+keepalive 15 45
+dh none
+cipher AES-256-GCM
+tls-version-min 1.3
+tls-ciphersuites TLS_AES_256_GCM_SHA384
+remote-cert-tls client
+
+client-config-dir /etc/openvpn/ccd
+client-connect /etc/openvpn/scripts/on-connect
+auth-user-pass-verify /etc/openvpn/scripts/on-auth via-file
+auth-user-pass-optional
+tmp-dir /mnt/ovpn
+script-security 2
+
+persist-tun
+persist-key
+sndbuf 0
+rcvbuf 0
+fast-io
+mlock
+
+log-append  /var/log/openvpn/udp-2022.log
+verb 2
+user openvpn
+group openvpn
+management /run/openvpn-server/udp-server.sock unix
+
+push "topology subnet"
+push "dhcp-option DNS 192.168.2.3"
+push "dhcp-option DNS 192.168.3.4"
+
+<ca>
+-----BEGIN CERTIFICATE-----
+Тута корневой сертификат
+-----END CERTIFICATE-----
+</ca>
+
+<cert>
+-----BEGIN CERTIFICATE-----
+Тута сертификат сервера
+-----END CERTIFICATE-----
+</cert>
+
+<key>
+-----BEGIN PRIVATE KEY-----
+Тута закрытый ключ сервера
+-----END PRIVATE KEY-----
+</key>
+
+<tls-crypt-v2>
+-----BEGIN OpenVPN tls-crypt-v2 server key-----
+Тута TLS-crypt ключ сервера
+-----END OpenVPN tls-crypt-v2 server key-----
+</tls-crypt-v2>
+
+Поскольку инсталляция новая, могу себе позволить жестко задать самые злобные шифры из подерживаемых.
+
+Формально, я бы мог проводить проверку пользователя в скрипте "on-connect" и не вводить дополнительную сущность для авторизации. Но это было бы не совсем правильно с идеологической точки зрения, хотя работать будет и так, и сяк. Поскольку я аутентифицирую пользователя в скрипте прямо по common name, то мне не нужно требовать от клиента дополнительного логина-пароля. Поэтому "auth-user-pass-optional".
+
+Далее. В качестве скрипта аутентификации я использую банальный bash. Вот так:
+
+#!/bin/bash
+
+LDAP_AGENT="бла-бла-бла"
+LDAP_PASS="бла-бла-бла"
+LDAP_SRV="192.168.2.2"
+BASE="OU=Супер,OU=подразделение,OU=foo,DC=bar"
+NAME=${common_name:4}
+LDAP_SEARCHFILTER="(&(objectClass=organizationalPerson)(!(userAccountControl:1.2.840.113556.1.4.803:=2))(objectClass=user)(memberOf=CN=VPN,OU=VPN,OU=foo,DC=bar)(sAMAccountName=${NAME}))"
+CAN_BYPASS_LDAP="v.pupkin v.batareikin"
+
+[[ $CAN_BYPASS_LDAP =~ (^|[[:space:]])$NAME($|[[:space:]]) ]] && exit 0
+
+/usr/bin/ldapsearch -LLL -h "${LDAP_SRV}" -x -D "${LDAP_AGENT}" -w "${LDAP_PASS}" -E pr=1000/noprompt -b "${BASE}" "${LDAP_SEARCHFILTER}" dn | /usr/bin/grep -q ^dn:
+
+Скрипт лезет на LDAP-сервер имени M$ AD и проверяет есть ли там пользователь с таким логином (если отбросить первые четыре символа), входит ли он в группу "VPN" и не заблокирован ли. Если таковой находится, то grep по dn выдает код возврата ноль и OpenVPN понимает, что аутентификация успешно пройдена. Сисадминам по имени Вася Пупкин и Витя Батарейкин позволяется обходить проверку в LDAP на случай, если контроллер домена вдруг упадет (а чинить-то иначе как без доступа в сеть?).
+
+В качестве скрипта "on-connect" я тоже использую bash. Он по сути занимается только тем, что раздает IP-адреса, больше ничем.
+
+#!/bin/bash
+
+umask 077
+
+LAST_OCTET=${common_name:0:3}
+[[ $LAST_OCTET =~ ^[0-9]+$ ]] || exit 1
+echo "$ifconfig_local" | /usr/bin/awk -v oct="$LAST_OCTET" -F'.' '{print "ifconfig-push "$1"."$2"."$3"."oct+0" 255.255.255.0"}' > $1
+
+exit 0
+
+Тут наоборот, берем первые три символа из common name, проверяем число ли это (на всякий случай) и суём OpenVPN-у в ответ в качестве "ifconfig-push". При этом неважно, в который из инстансов зацепился пользователь, т.к. подсеть будет взята из переменной окружения "$ifconfig_local".
+
+Еще стоит отметить, что OpenVPN построен по однопоточной архитектуре. Поэтому если скрипты будут слишком сильно тупить, то это отразится на работе всех остальных пользователей в виде неприемлемого jitter-а. Но пока клиентов не шибко много (компания не масштабов Яндекса), то "и так сойдёт". В противном же случае понадобится менять bash на python или golang, а аккаунты таскать не напрямую из LDAP-а, а из локального периодически синхронизируемого с LDAP-ом кеша в оперативной памяти.
+
+
+
