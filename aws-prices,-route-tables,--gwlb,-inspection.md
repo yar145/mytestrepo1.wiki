@@ -136,11 +136,8 @@ In this document, we provide an example to set up the FortiGate Next Generation 
 Creating Static Routes for Routing of Traffic VPC to VPC
 Packets to and from TGW VPCs, as well as on-premises, will be hairpinned off the LAN interface. As such, you need to configure appropriate route ranges that you expect traffic for packets that need to be forward back to TGW. For simplicity, you can configure the FW to send all RFC 1918 packets to LAN port, which sends the packets back to the TGW.
 
-![](https://docs.aviatrix.com/documentation/latest/firewall-and-security/_images/fortigate-policy-vpc.png)
+https://docs.aviatrix.com/documentation/latest/firewall-and-security/_images/fortigate-policy-vpc.png
 
-![fg](https://docs.aviatrix.com/documentation/latest/firewall-and-security/_images/fortigate-policy-vpc.png)
-
-ttt
 
 
 
