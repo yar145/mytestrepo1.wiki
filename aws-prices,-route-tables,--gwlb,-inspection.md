@@ -138,6 +138,8 @@ Packets to and from TGW VPCs, as well as on-premises, will be hairpinned off the
 
 ![](https://docs.aviatrix.com/documentation/latest/firewall-and-security/_images/fortigate-policy-vpc.png)
 
+![fg](https://docs.aviatrix.com/documentation/latest/firewall-and-security/_images/fortigate-policy-vpc.png)
+
 ttt
 
 
