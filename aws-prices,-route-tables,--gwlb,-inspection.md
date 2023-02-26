@@ -117,6 +117,8 @@ Are there any notes on how to configure the firewall for hair-pinning the traffi
 AWS Gateway Load Balancer and Geneve Single-Arm Proxy
 [Deploy a Cluster for Threat Defense Virtual in a Public Cloud](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/cluster/ftdv-cluster-public.html)
 
+![](https://www.cisco.com/c/dam/en/us/td/i/400001-500000/450001-460000/459001-460000/459911.jpg)
+
 
 PA
 
