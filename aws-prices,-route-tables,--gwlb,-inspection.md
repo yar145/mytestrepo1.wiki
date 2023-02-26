@@ -88,3 +88,41 @@ https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/s
 
 [Concurrency Labs - AWS Price Calculator tool](https://github.com/concurrencylabs/aws-pricing-tools/blob/master/functions/calculate-near-realtime.py)
 
+## GWLB
+
+[Access virtual appliances through AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-gateway-load-balancer.html)
+
+![](https://docs.aws.amazon.com/images/vpc/latest/privatelink/images/gateway-load-balancer-endpoint.png)
+
+[How to integrate Linux instances with AWS Gateway Load Balancer](https://aws.amazon.com/blogs/networking-and-content-delivery/how-to-integrate-linux-instances-with-aws-gateway-load-balancer/)
+
+https://github.com/aws-samples/aws-gateway-load-balancer-tunnel-handler
+
+imspections methods
+
+[Centralized inspection architecture with AWS Gateway Load Balancer and AWS Transit Gateway](https://aws.amazon.com/blogs/networking-and-content-delivery/centralized-inspection-architecture-with-aws-gateway-load-balancer-and-aws-transit-gateway/)
+
+[Amazon VPC Routing Enhancements Allow You to Inspect Traffic Between Subnets In a VPC](https://aws.amazon.com/blogs/aws/inspect-subnet-to-subnet-traffic-with-amazon-vpc-more-specific-routing/)
+
+[Deployment models for AWS Network Firewall with VPC routing enhancements](https://aws.amazon.com/blogs/networking-and-content-delivery/deployment-models-for-aws-network-firewall-with-vpc-routing-enhancements/)
+
+[Implementing third-party firewall appliances in AWS: Comparing two methods](https://aws.amazon.com/blogs/publicsector/implementing-third-party-firewall-appliances-aws-comparing-two-methods/)
+
+CISCO
+
+[Cisco Secure Firewall 7.1 Release - Deployment with AWS Gateway Load Balancer](https://www.youtube.com/watch?v=EuXrVc2hpNk)
+
+Are there any notes on how to configure the firewall for hair-pinning the traffic through the firewall as it nolonger has the traditional inside/outside setup? (see upper)
+
+AWS Gateway Load Balancer and Geneve Single-Arm Proxy
+[Deploy a Cluster for Threat Defense Virtual in a Public Cloud](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/cluster/ftdv-cluster-public.html)
+
+
+PA
+
+[Associate a VPC Endpoint with a VM-Series Interface](https://docs.paloaltonetworks.com/vm-series/10-1/vm-series-deployment/set-up-the-vm-series-firewall-on-aws/vm-series-integration-with-gateway-load-balancer/integrate-the-vm-series-with-an-aws-gateway-load-balancer/associate-a-vpc-endpoint-with-a-vm-series-interface)
+
+![](https://docs.paloaltonetworks.com/content/dam/techdocs/en_US/dita/_graphics/10-1/virtualization/aws/aws-gwlb-vpc-interface-association.png/jcr:content/renditions/original)
+
+[Supported Cloud NGFW for AWS Deployments](https://docs.paloaltonetworks.com/cloud-ngfw/aws/cloud-ngfw-on-aws/getting-started-with-cloud-ngfw-for-aws/supported-cloud-ngfw-deployments)
+
