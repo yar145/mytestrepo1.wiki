@@ -120,6 +120,16 @@ AWS Gateway Load Balancer and Geneve Single-Arm Proxy
 ![](https://www.cisco.com/c/dam/en/us/td/i/400001-500000/450001-460000/459001-460000/459911.jpg)
 
 
+Configure Geneve Interfaces
+[Configure Geneve Interfaces](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/710/management-center-device-config-71/interfaces-settings-ifcs-firewall.html#Cisco_Generic_Topic.dita_1778151e-e768-4581-a67d-be555f8ca57c)
+
+Geneve is an encapsulation network protocol similar to Virtual eXtensible Local Area Network (VXLAN).
+
+The FTDv supports Amazon Web Services (AWS) Gateway Load Balancer, which combines a transparent network gateway (that is, a single entry and exit point for all traffic) and a load balancer that distributes traffic and scales the virtual appliances such as the FTDv with the demand.
+
+The FTDv deployed on AWS platform supports only the single-arm proxy mode.
+
+
 PA
 
 [Associate a VPC Endpoint with a VM-Series Interface](https://docs.paloaltonetworks.com/vm-series/10-1/vm-series-deployment/set-up-the-vm-series-firewall-on-aws/vm-series-integration-with-gateway-load-balancer/integrate-the-vm-series-with-an-aws-gateway-load-balancer/associate-a-vpc-endpoint-with-a-vm-series-interface)
