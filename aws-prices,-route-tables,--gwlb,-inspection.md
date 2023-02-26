@@ -126,3 +126,17 @@ PA
 
 [Supported Cloud NGFW for AWS Deployments](https://docs.paloaltonetworks.com/cloud-ngfw/aws/cloud-ngfw-on-aws/getting-started-with-cloud-ngfw-for-aws/supported-cloud-ngfw-deployments)
 
+
+FortiGate
+
+[Configuring FortiGate in AWS](https://docs.aviatrix.com/documentation/latest/firewall-and-security/firenet-fortigate-aws.html?expand=true)
+
+In this document, we provide an example to set up the FortiGate Next Generation Firewall instance for you to validate that packets are sent to the FortiGate Next Generation Firewall for VPC-to-VPC and from VPC-to-Internet traffic inspection.
+
+Creating Static Routes for Routing of Traffic VPC to VPC
+Packets to and from TGW VPCs, as well as on-premises, will be hairpinned off the LAN interface. As such, you need to configure appropriate route ranges that you expect traffic for packets that need to be forward back to TGW. For simplicity, you can configure the FW to send all RFC 1918 packets to LAN port, which sends the packets back to the TGW.
+
+![](https://docs.aviatrix.com/documentation/latest/firewall-and-security/_images/fortigate-policy-vpc.png)
+
+
+
