@@ -108,6 +108,12 @@ imspections methods
 
 [Implementing third-party firewall appliances in AWS: Comparing two methods](https://aws.amazon.com/blogs/publicsector/implementing-third-party-firewall-appliances-aws-comparing-two-methods/)
 
+[Best practices for deploying Gateway Load Balancer](https://aws.amazon.com/blogs/networking-and-content-delivery/best-practices-for-deploying-gateway-load-balancer/)
+
+Choose one-arm or two-arm firewall deployment modes for egress traffic inspection
+Choose one-arm or two-arm firewall deployment modes for SSL/TLS traffic inspection
+
+
 CISCO
 
 [Cisco Secure Firewall 7.1 Release - Deployment with AWS Gateway Load Balancer](https://www.youtube.com/watch?v=EuXrVc2hpNk)
