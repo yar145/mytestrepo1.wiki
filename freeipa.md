@@ -510,3 +510,18 @@ application:ipa.status.regexp([^\s],1200)}=1</expression>
 </zabbix_export>
 
 7) Import the template in zabbix and add it to your ipa server.
+
+
+## ipa-server-install does not configure it's client to make a home directory on first login
+
+if you forgot the —mkhomedir option, you can use authconfig
+authconfig --enablemkhomedir —update
+
+There is no authconfig in RHEL 8. It was replaced by authselect.
+
+# authselect enable-feature with-mkhomedir
+
+would enable mkhomedir support in SSSD profile.
+
+It also tells you about oddjob service.
+
