@@ -1,0 +1,95 @@
+[Zimbra Collaboration Administrator Guide](https://zimbra.github.io/documentation/zimbra-10/adminguide.html#monitoring_zcs_servers)
+
+[Server Monitoring problem](https://forums.zimbra.org/viewtopic.php?t=65256)
+
+/opt/zimbra/libexec/zmstatuslog
+grep STATUS /var/log/zimbra-stats.log
+
+
+[Step to rebuild crontab file of zimbra user](https://wiki.zimbra.com/wiki/Step_to_rebuild_crontab_file_of_zimbra_user)
+
+
+
+How to Start, Stop and Restart Zimbra Service
+zmcontrol start
+zmcontrol stop
+
+Check Zimbra service status
+su – zimbra
+zmcontrol status
+
+
+[How do I assign a static DNS server to the EC2 instance that persists during reboot?](https://repost.aws/knowledge-center/ec2-static-dns-ubuntu-debian)
+(Amazon Linux, Ubuntu, or RHEL). How do I assign a static DNS server to the EC2 instance that persists during reboot?
+
+1.    Create the /etc/NetworkManager/conf.d/90-dns-none.conf file with the following content:
+[main]
+dns=none
+2.    Reboot the instance, and then populate the /etc/resolv.conf file manually.
+
+[zmprov (Provisioning)](http://docs.zimbra.com/docs/ne/8.6.0/administration_guide/wwhelp/wwhimpl/js/html/wwhelp.htm#href=860_admin_ne.zmprov_(Provisioning).html)
+
+
+
+
+[SplitDNS](https://wiki.zimbra.com/wiki/Split_DNS)
+[DNS caching service (dnscache)](https://wiki.zimbra.com/wiki/DNS_caching_service_(dnscache))
+
+zmprov gs `zmhostname` zimbraServiceEnabled zimbraServiceInstalled
+zmprov ms `zmhostname` -zimbraServiceEnabled dnscache
+zmprov ms `zmhostname` -zimbraServiceInstalled dnscache
+
+
+[How to Zimbra Split DNS with dnsmasq](How to Zimbra Split DNS with dnsmasq)
+
+[Zimbra Server with DKIM Signing](https://wiki.zimbra.com/wiki/Configuring_for_DKIM_Signing)
+
+[Best Practices on Email Protection: SPF, DKIM and DMARC](https://wiki.zimbra.com/wiki/Best_Practices_on_Email_Protection:_SPF,_DKIM_and_DMARC)
+
+/opt/zimbra/libexec/zmdkimkeyutil -q -d ourplayoffice.com
+dig -t mx fernder.fun
+
+[Настройка DKIM, SPF и DMARC в Zimbra Collaboration Suite](https://habr.com/ru/company/Zextras/blog/339296/)
+
+[How To Configure Zimbra SPF to Check Incoming Emails? | Zimbra](https://community.zextras.com/how-to-configure-zimbra-spf-to-check-incoming-emails/)
+
+[Перенос данных между различными версиями Zimbra безопасно и без простоя](https://interface31.ru/tech_it/2019/05/migrating-opensource-zimbra-safely-and-with-no-downtime.html)
+
+
+-----
+hostnamectl --static set-hostname post.office.com
+vi  /etc/hosts
+fdisk /dev/nvme1n1
+mkfs.xfs /dev/nvme1n1p1
+blkid /dev/nvme1n1p1
+vi /etc/fstab 
+mount /opt/
+yum update
+setenforce 0
+
+dig -t A post.office.com
+dig -t MX office.com
+su - zimbra
+ 254  cat /opt/zimbra/conf/crontabs/crontab > /tmp/cron.zimbra
+  255  cat /opt/zimbra/conf/crontabs/crontab.ldap >> /tmp/cron.zimbra
+  256  cat /opt/zimbra/conf/crontabs/crontab.store >> /tmp/cron.zimbra
+  257  cat /opt/zimbra/conf/crontabs/crontab.logger >> /tmp/cron.zimbra
+  258  cat /opt/zimbra/conf/crontabs/crontab.mta >> /tmp/cron.zimbra
+  259  echo "# ZIMBRAEND -- DO NOT EDIT ANYTHING BETWEEN THIS LINE AND ZIMBRASTART" >> /tmp/cron.zimbra 
+  260  less /tmp/cron.zimbra
+  261  crontab -u zimbra /tmp/cron.zimbra 
+
+su - zimbra -c "zmschedulebackup -D" ???????????????
+
+vi  /etc/dnsmasq.conf
+
+
+
+
+
+
+
+
+
+
+
