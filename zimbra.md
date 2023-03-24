@@ -42,6 +42,35 @@ zmprov ms `zmhostname` -zimbraServiceInstalled dnscache
 
 [How to Zimbra Split DNS with dnsmasq](How to Zimbra Split DNS with dnsmasq)
 
+
+## SPF, DKIM and DMARC
+
+/opt/zimbra/libexec/zmdkimkeyutil -a -d example.com
+
+Updating DNS
+On cPanel UI it's as easy at creating one new TXT entry with the selector, and on the value all together like "v=DKIM1; k=rsa; p=ALL-THE-CODE-"
+DKIM check
+https://dkimcore.org/c/keycheck
+
+DMARC
+
+DMARC record can be generated in multiple websites, for example 
+http://www.kitterman.com/dmarc/assistant.html
+
+TXT	_dmarc  "v=DMARC1; p=reject; rua=mailto:admin@kerlizot.xyz; ruf=mailto:admin@kerlizot.xyz; sp=reject"
+
+to test the DMARC is the next link - 
+https://dmarcian.com/dmarc-inspector/google.com
+
+SPF
+
+[SPF Record Generator](https://mxtoolbox.com/SPFRecordGenerator.aspx?domain=kerlizot.xyz)
+
+TXT	@	"v=spf1 +a +mx +a:post.ourplayoffice.com ~all"
+
+[check SFP](https://mxtoolbox.com/SuperTool.aspx?action=spf%3akerlizot.xyz&run=toolpage)
+
+
 [Zimbra Server with DKIM Signing](https://wiki.zimbra.com/wiki/Configuring_for_DKIM_Signing)
 
 [Best Practices on Email Protection: SPF, DKIM and DMARC](https://wiki.zimbra.com/wiki/Best_Practices_on_Email_Protection:_SPF,_DKIM_and_DMARC)
@@ -52,6 +81,10 @@ dig -t mx fernder.fun
 [Настройка DKIM, SPF и DMARC в Zimbra Collaboration Suite](https://habr.com/ru/company/Zextras/blog/339296/)
 
 [How To Configure Zimbra SPF to Check Incoming Emails? | Zimbra](https://community.zextras.com/how-to-configure-zimbra-spf-to-check-incoming-emails/)
+
+
+
+
 
 [Перенос данных между различными версиями Zimbra безопасно и без простоя](https://interface31.ru/tech_it/2019/05/migrating-opensource-zimbra-safely-and-with-no-downtime.html)
 
