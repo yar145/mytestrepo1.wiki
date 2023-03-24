@@ -116,9 +116,13 @@ su - zimbra -c "zmschedulebackup -D" ???????????????
 
 vi  /etc/dnsmasq.conf
 
+BACKUP RESTORE
 
+[Zimbra Collaboration Backup and Restore Articles](https://wiki.zimbra.com/index.php?title=Backup_and_Restore_Articles)
 
+[ZCS to ZCS rsync Migration](https://wiki.zimbra.com/wiki/ZCS_to_ZCS_rsync_Migration)
 
+[Open Source Edition Backup Procedure](https://wiki.zimbra.com/index.php?title=Open_Source_Edition_Backup_Procedure)
 
 
 
