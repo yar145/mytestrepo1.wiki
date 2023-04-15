@@ -10,3 +10,5 @@
 
 [Starlink Firmware](https://starlinktrack.com/firmware/)
 
+[How To Power Starlink Satellite Internet on 12 Volt DC – Updated 2023](https://www.outsidenomad.com/how-to-power-starlink-satellite-internet-on-12-volt-dc/)
+
