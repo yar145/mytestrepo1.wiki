@@ -134,3 +134,8 @@ migration
 [Migrate Zimbra From One Server To Another Server | Method-2 | Zimbra](https://community.zextras.com/migrate-zimbra-from-one-server-to-another-server-method-2/)
 
 [Migrating from Zimbra to Zimbra (ZCS to ZCS)](https://blog.renu.ac.ug/index.php/2021/01/24/migrating-from-zimbra-to-zimbra-zcs-to-zcs/)
+
+
+[Zimbra Daffodil (v10) Single-Server Installation Guide](https://zimbra.github.io/documentation/zimbra-10/single-server-install.htmlhttps://zimbra.github.io/documentation/zimbra-10/single-server-install.html)
+
+
