@@ -152,5 +152,9 @@ subject-name CN= R1_Hub,OU=X.509,O=juantronCo,C=sp
 rsakeypair VPN-client
 
 ​
+## EASYVPN
+
+[Easy VPN Configuration Guide, Cisco IOS Release 15M&T](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_esyvpn/configuration/15-mt/sec-easy-vpn-15-mt-book/sec-easy-vpn-rem.html#GUID-DE9EB0E2-4DDF-4597-8EE0-B73FE1ED83ED)
+
 
 
