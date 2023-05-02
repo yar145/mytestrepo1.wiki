@@ -18,7 +18,139 @@ router bgp 64516
 
 
 
+## PKI , Certificates, rsa-sig
+
+[Setting Up Cisco IOS Router as CA Server](https://grumpy-networkers-journal.readthedocs.io/en/latest/SECURITY/CRYPTOGRAPHY/PKI/VENDOR/CISCO_IOS_CA_INSTALL.html)
+
+[Cisco IOS XE Certificates Install/Regeneration](https://community.cisco.com/t5/collaboration-knowledge-base/cisco-ios-xe-certificates-install-regeneration/ta-p/4562303)
+
+[Chapter: Configuring Certificate Enrollment for a PKI](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cert-enroll-pki-0.html#GUID-9C7D3691-4B9B-4C14-BD77-087F0295E27E)
+
+[DMVPN with PKI as the authentication method](https://juantron.wixsite.com/my-networking-online/dmvpn-with-pki)
+
+Configuring IOS CA Server on Internet_CAServer
+NOTE It’s Cisco recommended to configure a loopback interface as the ntp source through which the NTP packets are sent, but I didn’t configure it for simplicity. Also, use ntp authentication for deployment in a real world.
+
+​
+
+clock timezone GMT 0
+
+ntp master
+
+!
+
+ip domain-name juantron.com
+
+crypto key generate rsa general-keys modulus 2048 label CA-Key exportable
+
+!
+
+ip http server
+
+!
+
+crypto pki trustpoint CA-Server
+
+ revocation-check crl
+
+ rsakeypair CA-Key
+
+!
+
+crypto pki server CA-Server
+
+ database url nvram:
+
+ database level complete
+
+ issuer-name C=sp,L=juantrontown,O=juantronCo,OU=x.509 certs,CN=juantron.com VPN
+
+ hash sha1
+
+ lifetime crl 1
+
+ lifetime certificate 730
+
+ lifetime ca-certificate 1825
+
+ grant auto
+
+ no shut
+
+% Please enter a passphrase to protect the private key
+
+% or type Return to exit
+
+Password: juantron
+
+Re-enter password: juantron
+
+% Exporting Certificate Server signing certificate and keys...
+
+% Certificate Server enabled.
+
+Internet_CAServer#show crypto pki server
 
 
+Configuring certificate enrollment on Hub and Spokes
+If you wish, see before my article: PKI - CA Server and Client enrollment using Cisco Routers
+Configuring certificate enrollment on R1_Hub
+clock timezone GMT 0
+
+ntp server 15.0.0.2
+
+!
+
+ip domain-name juantron.com
+
+crypto key generate rsa general-keys modulus 2048 label VPN-client exportable
+
+!Add this command to use PKI instead of a preshared key as the authentication:
+
+crypto isakmp policy 5
+
+authentication rsa-sig
+
+group 5
+
+encryption aes 256
+
+!Use show run all to see the authentication rsa-sig line; it’s Cisco default.
+
+crypto isakmp key cisco123 address 0.0.0.0
+
+!
+
+crypto ipsec transform-set OURSET esp-aes 256 esp-sha-hmac
+
+           mode transport
+
+!
+
+crypto ipsec profile OUR_IPSEC_PROFILE
+
+set transform-set OURSET
+
+!
+
+interface tunnel 0
+
+tunnel protection ipsec profile OUR_IPSEC_PROFILE
+
+!
+
+crypto pki trustpoint CA-Server
+
+enrollment url http://15.0.0.2
+
+revocation-check crl
+
+fqdn R1_Hub.juantron.com
+
+subject-name CN= R1_Hub,OU=X.509,O=juantronCo,C=sp
+
+rsakeypair VPN-client
+
+​
 
 
