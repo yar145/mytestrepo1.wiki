@@ -7,3 +7,42 @@ VXLAN
 
 EIGRP
 [Chapter: Enhanced Interior Gateway Routing Protocol (EIGRP)](https://www.cisco.com/c/en/us/td/docs/security/firepower/670/fdm/fptd-fdm-config-guide-670/fptd-fdm-eigrp.html)
+
+
+## Troubleshooting FMC and Cisco Firepower
+
+[Truobleshut as TAC](https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2020/pdf/R6BGArNQ/TECSEC-3004.pdf)
+
+[https://www.grandmetric.com/troubleshoot-fmc-firepower-sensor-communication/](https://www.grandmetric.com/troubleshoot-fmc-firepower-sensor-communication/)
+
+**manage_procs.pl **
+
+> expert
+admin@FTDv:~$ sudo su
+Password:
+root@FTDv:/home/admin# manage_procs.pl
+
+**pigtail **
+
+**sftunnel_status.pl**
+
+Another great tool inherited by Sourcefire is sftunnel_status.pl. It is a script that shows all details related to the communication between the sensor and the FMC. The most important are the outputs showing the status of the Channel A and Channel B. These are the management and the eventing channels. In more complex Cisco Firepower designs these are two separate physical connections which enhance the policy push time and the logging features.
+
+[FTD registration with FMC](https://integratingit.wordpress.com/2018/10/20/ftd-registration-with-fmc/)
+
+[Is your Cisco FTD’s Sending IPS Events to your FMC? Are you receiving them all?](https://www.lammle.com/post/is-your-cisco-ftds-sending-ips-events-to-your-fmc-are-you-receiving-them-all/)
+
+**ls -lha /var/sf/detection_engines/221a35a4-6b7d-11eb-a196-4feda4364b2c/instance-1|grep bookmark**
+
+and now we see the current events which should correlate with your FMC…if not, restart your “sftunnel” with the following command from expert mode:
+
+**pmtool restartbyid sftunnel**
+
+Then check again, and if you still don’t have events, restart the sfdatacorrelator with the following commands:
+
+root@todd\\-Sourcefire3D:/var/sf/user_enforcement# 
+
+**OmniQuery.pl -db mdb -e “select count(*) from rna_client_app_map;”**
+
+
+
