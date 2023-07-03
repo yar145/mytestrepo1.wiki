@@ -1,3 +1,8 @@
+[Installing NGINX Open Source](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/)
+
+[How to Install and Configure Nginx Webserver on Oracle Linux 8](https://www.atlantic.net/vps-hosting/how-to-install-and-configure-nginx-webserver-on-oracle-linux-8/)
+
+
 [TCP/UDP Load Balancing with NGINX: Overview, Tips, and Tricks](https://www.nginx.com/blog/tcp-load-balancing-udp-load-balancing-nginx-tips-tricks/)
 
 [Module ngx_stream_geoip_module](https://nginx.org/en/docs/stream/ngx_stream_geoip_module.html)
@@ -78,4 +83,11 @@ stream {
 
 }
 
+
+[How to Install an SSL/TLS Certificate In Nginx (OpenSSL)](https://www.thesslstore.com/knowledgebase/ssl-install/nginx-ssl-installation/)
+You need to link the two certificates (or “Concatenate” them) into a single file by entering the command below:
+cat your_domain_name.crt Intermediate.crt >> bundle.crt
+
+
+[Module ngx_stream_proxy_module](http://nginx.org/en/docs/stream/ngx_stream_proxy_module.html#proxy_ssl)
 
