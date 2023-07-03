@@ -525,3 +525,9 @@ would enable mkhomedir support in SSSD profile.
 
 It also tells you about oddjob service.
 
+
+## Certificates
+
+[Unit 6: Service certificates](https://freeipa.readthedocs.io/en/latest/workshop/6-cert-management.html)
+
+[How to request host/service certificate when authenticated as Certificate Admin - FreeIPA?](https://stackoverflow.com/questions/70591337/how-to-request-host-service-certificate-when-authenticated-as-certificate-admin)
