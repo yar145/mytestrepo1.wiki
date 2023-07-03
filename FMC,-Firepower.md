@@ -45,4 +45,9 @@ root@todd\\-Sourcefire3D:/var/sf/user_enforcement#
 **OmniQuery.pl -db mdb -e “select count(*) from rna_client_app_map;”**
 
 
+[Cisco Secure Firewall 7.1 Release - Deployment with AWS Gateway Load Balancer](https://www.youtube.com/watch?v=EuXrVc2hpNk&ab_channel=CiscoSecureFirewall)
+
+[Deploy a Cluster for Threat Defense Virtual in a Public Cloud](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/cluster/ftdv-cluster-public.html)
+
+[FTDv Integration with AWS Transit Gateway](https://community.cisco.com/t5/network-security/ftdv-integration-with-aws-transit-gateway/td-p/4267100)
 
