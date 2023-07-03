@@ -157,4 +157,12 @@ rsakeypair VPN-client
 [Easy VPN Configuration Guide, Cisco IOS Release 15M&T](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_esyvpn/configuration/15-mt/sec-easy-vpn-15-mt-book/sec-easy-vpn-rem.html#GUID-DE9EB0E2-4DDF-4597-8EE0-B73FE1ED83ED)
 
 
+Routing
+
+[EIGRP Introduction and Overview](https://www.ciscolive.com/c/dam/r/ciscolive/us/docs/2020/pdf/DGTL-BRKENT-1102.pdf)
+
+[Types of EIGRP Packet in Computer Network](https://www.geeksforgeeks.org/types-of-eigrp-packet-in-computer-network/)
+
+[BGP Session Types: iBGP vs eBGP](https://study-ccnp.com/bgp-session-types-ibgp-vs-ebgp/)
+
 
