@@ -91,3 +91,5 @@ cat your_domain_name.crt Intermediate.crt >> bundle.crt
 
 [Module ngx_stream_proxy_module](http://nginx.org/en/docs/stream/ngx_stream_proxy_module.html#proxy_ssl)
 
+
+[Cisco Secure Firewall 7.1 Release - Deployment with AWS Gateway Load Balancer](https://www.youtube.com/watch?v=EuXrVc2hpNk&ab_channel=CiscoSecureFirewall)
