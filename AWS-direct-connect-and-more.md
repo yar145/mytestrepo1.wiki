@@ -70,3 +70,15 @@ BTW future use of IPv6 across DX like this doesn't look easy at the moment. If y
 
 [Integrating AWS Direct Connect with AWS Transit Gateway Connect](https://aws.amazon.com/blogs/networking-and-content-delivery/integrate-sd-wan-devices-with-aws-transit-gateway-and-aws-direct-connect/)
 
+
+
+## # BGP
+[Creating active/passive BGP connections over AWS Direct Connect](https://aws.amazon.com/blogs/networking-and-content-delivery/creating-active-passive-bgp-connections-over-aws-direct-connect/)
+
+[Routing policies and BGP communities](https://docs.aws.amazon.com/directconnect/latest/UserGuide/routing-and-bgp.html)
+
+[How can I use BGP communities to influence the preferred routing path on Direct Connect links from AWS to my network(https://repost.aws/knowledge-center/direct-connect-bgp-communities)
+
+[Site-to-Site VPN routing options](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNRoutingTypes.html)
+
+[Allowed prefixes interactions](https://docs.aws.amazon.com/directconnect/latest/UserGuide/allowed-to-prefixes.html)
