@@ -35,3 +35,34 @@ https://content.cisco.com/chapter.sjs?uri=/searchable/chapter/content/en/us/td/d
 
 [Carrier Ethernet Configuration Guide, Cisco ASR 1000 Series Aggregation Services Routers](https://www.cisco.com/c/en/us/td/docs/routers/asr1000/configuration/guide/chassis/ce-xe-3s-asr1000-book/ce-xe-3s-asr1000-book_chapter_010100.html)
 
+
+[VXLAN EVPN enable STP passthrough](https://community.cisco.com/t5/switching/vxlan-evpn-enable-stp-passthrough/td-p/3884469)
+
+To pass customers BPDUs you have to use Layer 2 Gateway Spanning Tree Protocol (L2G-STP)
+
+[Detecting and Mitigating Loops in VXLAN Networks](https://blogs.cisco.com/datacenter/detecting-and-mitigating-loops-in-vxlan-networks)
+
+[Configuring VXLAN EVPN Multihoming](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/vxlan/configuration/guide/b_Cisco_Nexus_9000_Series_NX-OS_VXLAN_Configuration_Guide_7x/b_Cisco_Nexus_9000_Series_NX-OS_VXLAN_Configuration_Guide_7x_chapter_01010.html)
+Configuring Layer 2 Gateway STP
+
+**Layer 2 Gateway STP Overview**
+
+Beginning with Cisco NX-OS Release 7.0(3)I5(2), EVPN multihoming is supported with the Layer 2 Gateway Spanning Tree Protocol (L2G-STP). The Layer 2 Gateway Spanning Tree Protocol (L2G-STP) builds a loop-free tree topology. However, the Spanning Tree Protocol root must always be in the VXLAN fabric. A bridge ID for the Spanning Tree Protocol consists of a MAC address and the bridge priority. When the system is running in the VXLAN fabric, the system automatically assigns the VTEPs with the MAC address c84c.75fa.6000 from a pool of reserved MAC addresses. As a result, each switch uses the same MAC address for the bridge ID emulating a single logical pseudo root.
+
+The Layer 2 Gateway Spanning Tree Protocol (L2G-STP) is disabled by default on EVPN ESI multihoming VLANs. Use the spanning-tree domain enable CLI command to enable L2G-STP on all VTEPs. With L2G-STP enabled, the VXLAN fabric (all VTEPs) emulates a single pseudo root switch for the customer access switches. The L2G-STP is initiated to run on all VXLAN VLANs by default on boot up and the root is fixed on the overlay. With L2G-STP, the root-guard gets enabled by default on all the access ports. Use spanning-tree domain <id> to additionally enable Spanning Tree Topology Change Notification(STP-TCN), to be tunneled across the fabric.
+
+evpn esi multihoming 
+
+spanning-tree domain enable
+spanning-tree domain 1
+
+
+[Pseudowire Concepts and troubleshooting](https://www.cisco.com/c/en/us/support/docs/multiprotocol-label-switching-mpls/mpls/212007-Pseudowire-Concepts-and-troubleshooting.html)
+
+OTV
+
+[Wide-Area Networking Configuration Guide: Overlay Transport Virtualization](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/wan_otv/configuration/xe-16/wan-otv-xe-16-book/wan-otv-confg.html)
+
+[ASR1000 OTV Deployment Modes (OTV on a Stick)](https://www.cisco.com/c/en/us/support/docs/content-networking/adaptive-session-redundancy-asr/210440-ASR1000-OTV-Deployment-Modes-OTV-on-a-S.html)
+
+[Trying to setup OTV on ASR1000 between two sites.](https://community.cisco.com/t5/switching/trying-to-setup-otv-on-asr1000-between-two-sites/td-p/2567294)
