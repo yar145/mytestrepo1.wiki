@@ -66,3 +66,20 @@ OTV
 [ASR1000 OTV Deployment Modes (OTV on a Stick)](https://www.cisco.com/c/en/us/support/docs/content-networking/adaptive-session-redundancy-asr/210440-ASR1000-OTV-Deployment-Modes-OTV-on-a-S.html)
 
 [Trying to setup OTV on ASR1000 between two sites.](https://community.cisco.com/t5/switching/trying-to-setup-otv-on-asr1000-between-two-sites/td-p/2567294)
+
+
+## L2TPv3
+
+[L2 Bridging Across an L3 Network Configuration Example](https://www.cisco.com/c/en/us/support/docs/ip/layer-two-tunnel-protocol-l2tp/116266-configure-l2-00.html)
+
+[Xconnect over VRF Aware L2TPv3 in ASR1K](https://www.cisco.com/c/en/us/support/docs/multiprotocol-label-switching-mpls/mpls/212979-xconnect-over-vrf-aware-l2tpv3-in-asr1k.html)
+
+[LAN and WAN Configuration Guide, Cisco IOS XE 17.x](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-l2-tun-pro-v3-xe.html)
+
+The main issue here is that Endpoint is reachable via VRF on ASR1002. The Xconnect endpoint needs to be in Global Routing Table for it to come up. Let us now configure a route for CPE Loopback 1.1.1.1/32 in global pointing to interface GigabitEthernet0/0/0.906 which is itself in VRF.
+
+Once the dummy static route is configured, Xconnect comes up. You can also point it to Null0. This is a workaround to let the router believe that Endpoint is reachable via Global not VRF and is just used for Control Plane. The actual data plane traffic will be via VRF only. 
+
+
+The IP local interface must be a loopback interface and the loopback interface cannot be in a VRF. Configuring any other interface with the "ip local interface" command results in a nonoperational setting.
+
