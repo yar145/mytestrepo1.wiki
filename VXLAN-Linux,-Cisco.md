@@ -83,3 +83,4 @@ Once the dummy static route is configured, Xconnect comes up. You can also point
 
 The IP local interface must be a loopback interface and the loopback interface cannot be in a VRF. Configuring any other interface with the "ip local interface" command results in a nonoperational setting.
 
+[MTU Tuning for L2TP](https://www.cisco.com/c/en/us/support/docs/dial-access/virtual-private-dialup-network-vpdn/24320-l2tp-mtu-tuning.html)
