@@ -89,3 +89,7 @@ The IP local interface must be a loopback interface and the loopback interface c
 
 [PSEUDOWIRE (ETHERNET) EMULATION – basic info- Part 2 (L2TPv3)](https://wonderdam.altervista.org/blog/pseudowire-ethernet-emulation-basic-info-part-2/)
 
+[Pseudowire Name Spaces (PWE3)](http://www.iana.org/assignments/pwe3-parameters/pwe3-parameters.xhtml)
+
+0x0004	Ethernet Tagged Mode	[RFC4448]
+0x0005	Ethernet	[RFC4448]
