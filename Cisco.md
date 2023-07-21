@@ -204,3 +204,9 @@ ISE
 [Cisco ISE Machine Authentication ](https://community.cisco.com/t5/network-access-control/cisco-ise-machine-authentication/td-p/4119063)
 
 [CISCO ISE Machine authentication](https://www.rbc.ua/rus/news/okupanti-vdarili-raketoyu-budinku-kulturi-1689930400.html)
+
+[CISCO ISE Machine authentication](https://detailed.wordpress.com/2018/08/14/cisco-ise-machine-authentication/)
+
+[Machine/computer Authentication in ISE ](https://community.cisco.com/t5/network-access-control/machine-computer-authentication-in-ise/td-p/3863361)
+
+[Cisco ISE – Basic 802.1X Policy Set w/ AD Group Based Authorization](https://www.lookingpoint.com/blog/cisco-ise-basic-802.1x-policy-set)
