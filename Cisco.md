@@ -192,4 +192,11 @@ DHCP proxy the broadcast will convert into unicast and send to Server directly (
 
 [Configure internal DHCP server on the WLC](https://lihaifeng.net/?p=167)
 
+[High Availability (SSO) Deployment Guide](https://www.cisco.com/c/en/us/td/docs/wireless/controller/technotes/8-7/High_Availability_DG.html)
+
+[WLC 5508 - Replace Primary Unit in HA Pair](https://community.cisco.com/t5/wireless/wlc-5508-replace-primary-unit-in-ha-pair/td-p/3094412)
+
+[How to Configure HA on Cisco WLC using GUI](https://www.youtube.com/watch?v=kYjePV4uKlg&ab_channel=CiscoNetworking)
+
+[Cisco Wireless Controller Configuration Guide, Release 8.5](https://www.cisco.com/c/en/us/td/docs/wireless/controller/8-5/config-guide/b_cg85/high_availability.html)
 
