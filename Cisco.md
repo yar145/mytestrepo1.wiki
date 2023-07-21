@@ -173,4 +173,23 @@ Routing
 
 [ AIR-CT5500-K9-8-5-182-0.aes](-----https://upw.io/4Cr/AIR-CT5500-K9-8-5-182-0.aes)
 
+[Cisco Wireless LAN Controller 5508 Configuration Lap](https://www.youtube.com/watch?v=t5pff0qa-uA&ab_channel=TECHNOTES)
+
+[Understand how AireOS WLCs Handle DHCP Protocol](https://www.cisco.com/c/en/us/support/docs/wireless/4400-series-wireless-lan-controllers/110865-dhcp-wlc.html)
+
+[DHCP Proxy Vs. DHCP Bridging (Cisco Wireless LAN Controllers)](http://what-when-how.com/deploying-and-troubleshooting-cisco-wireless-lan-controllers/dhcp-proxy-vs-dhcp-bridging-cisco-wireless-lan-controllers/)
+
+ Local switching or central switching on the WLAN
+ If you are using local switching then don´t matter if the WLC is proxy or not. The DHCP request sent from client will be floaded locally on the Site A and B network and the WLC will not care about it.
+
+   Now, if you are using Central switching then the DHCP request sent by client will get to the WLC through the capwap tunnel .  On this case, if DHCP proxy is enable, you should to have the DHCP server IP address configured under the WLC dynamic interface. This way, the WLC will know to where ask for IP address for any specific client. 
+
+DHCP Proxy vs DHCP Bridging
+
+the Wireless client send broadcast DHCP request 
+DHCP bridge will only forward if from AP to VLAN (crosponding to SSID)
+DHCP proxy the broadcast will convert into unicast and send to Server directly (like dhcp relay)
+
+
+
 
