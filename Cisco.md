@@ -200,3 +200,7 @@ DHCP proxy the broadcast will convert into unicast and send to Server directly (
 
 [Cisco Wireless Controller Configuration Guide, Release 8.5](https://www.cisco.com/c/en/us/td/docs/wireless/controller/8-5/config-guide/b_cg85/high_availability.html)
 
+ISE
+[Cisco ISE Machine Authentication ](https://community.cisco.com/t5/network-access-control/cisco-ise-machine-authentication/td-p/4119063)
+
+[CISCO ISE Machine authentication](https://www.rbc.ua/rus/news/okupanti-vdarili-raketoyu-budinku-kulturi-1689930400.html)
