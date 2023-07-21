@@ -190,6 +190,6 @@ the Wireless client send broadcast DHCP request
 DHCP bridge will only forward if from AP to VLAN (crosponding to SSID)
 DHCP proxy the broadcast will convert into unicast and send to Server directly (like dhcp relay)
 
-
+[Configure internal DHCP server on the WLC](https://lihaifeng.net/?p=167)
 
 
