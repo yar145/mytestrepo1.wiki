@@ -200,6 +200,11 @@ DHCP proxy the broadcast will convert into unicast and send to Server directly (
 
 [Cisco Wireless Controller Configuration Guide, Release 8.5](https://www.cisco.com/c/en/us/td/docs/wireless/controller/8-5/config-guide/b_cg85/high_availability.html)
 
+
+
+
+
+
 ## ISE
 
 [Cisco ISE Machine Authentication ](https://community.cisco.com/t5/network-access-control/cisco-ise-machine-authentication/td-p/4119063)
@@ -217,3 +222,5 @@ DHCP proxy the broadcast will convert into unicast and send to Server directly (
 [Machine Access Restriction Pros and Cons](https://www.cisco.com/c/en/us/support/docs/lan-switching/8021x/116516-problemsolution-technology-00.html)
 
 [ISE MAB Configuration](https://www.allthingsnetworking.net/ise-mab-wired-configuration/)
+
+[Cisco ISE – Basic 802.1X Policy Set w/ AD Group Based Authorization](https://www.lookingpoint.com/blog/cisco-ise-basic-802.1x-policy-set)
