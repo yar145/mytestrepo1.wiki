@@ -51,3 +51,6 @@ root@todd\\-Sourcefire3D:/var/sf/user_enforcement#
 
 [FTDv Integration with AWS Transit Gateway](https://community.cisco.com/t5/network-security/ftdv-integration-with-aws-transit-gateway/td-p/4267100)
 
+---------------------------------------
+pmtool disablebyid SFDataCorrelator
+---------------------------------------
