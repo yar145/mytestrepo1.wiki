@@ -90,4 +90,4 @@ PACKET CAPTURE
 
 [AWS VPC Traffic Mirroring Walkthrough](https://www.packetmischief.ca/2020/04/06/aws-vpc-traffic-mirroring-walkthrough/)
 
-
+[When VPC Flow Logs Aren’t Enough](https://itnext.io/debugging-complex-networking-issues-with-elb-and-other-aws-managed-services-8d2ff9822fbe)
