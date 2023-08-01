@@ -72,7 +72,7 @@ BTW future use of IPv6 across DX like this doesn't look easy at the moment. If y
 
 
 
-## # BGP
+## BGP
 [Creating active/passive BGP connections over AWS Direct Connect](https://aws.amazon.com/blogs/networking-and-content-delivery/creating-active-passive-bgp-connections-over-aws-direct-connect/)
 
 [Routing policies and BGP communities](https://docs.aws.amazon.com/directconnect/latest/UserGuide/routing-and-bgp.html)
@@ -82,3 +82,12 @@ BTW future use of IPv6 across DX like this doesn't look easy at the moment. If y
 [Site-to-Site VPN routing options](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNRoutingTypes.html)
 
 [Allowed prefixes interactions](https://docs.aws.amazon.com/directconnect/latest/UserGuide/allowed-to-prefixes.html)
+
+
+PACKET CAPTURE
+
+[AWS VPC Traffic Mirroring](https://www.qacafe.com/resources/aws-vpc-traffic-mirroring-cloud-packet-capture/)
+
+[AWS VPC Traffic Mirroring Walkthrough](https://www.packetmischief.ca/2020/04/06/aws-vpc-traffic-mirroring-walkthrough/)
+
+
