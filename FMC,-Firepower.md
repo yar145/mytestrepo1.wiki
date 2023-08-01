@@ -51,6 +51,18 @@ root@todd\\-Sourcefire3D:/var/sf/user_enforcement#
 
 [FTDv Integration with AWS Transit Gateway](https://community.cisco.com/t5/network-security/ftdv-integration-with-aws-transit-gateway/td-p/4267100)
 
+
+## pmtool
+
+[Managing Firepower processes with pmtool](https://dependencyhell.net/2021/ftd-process-management)
+
 ---------------------------------------
 pmtool disablebyid SFDataCorrelator
 ---------------------------------------
+
+
+SFDataCorrelator | Processes various (event) data streams and correlates received data with other datasets. SFDC stitchestogether sensor events with vulnerability data available on FMC to enrich events but also processes things like user identity mappings and a lot of data correlation related tasks.
+-- | --
+
+
+
