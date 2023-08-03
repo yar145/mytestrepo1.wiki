@@ -8,8 +8,26 @@
 
 [Bridged interfaces and VLAN tags](https://unix.stackexchange.com/questions/546136/bridged-interfaces-and-vlan-tags)
 
+[Port mirroring with Linux bridges](https://unix.stackexchange.com/questions/335284/how-can-we-create-multiple-dummy-interfaces-on-linux)
 
-## bridgs, vxlan:
+
+ tc qdisc show
+ tc qdisc show dev wlp0s20f3
+
+ ip link add dummy0 type dummy
+
+ tc filter add dev wlp0s20f3 parent ffff: protocol all u32 match u8 0 0  action mirred egress mirror dev dummy0
+
+ ifconfig dummy0 up
+ 
+ tc qdisc add dev wlp0s20f3 handle 1: root prio
+ 
+ tc filter add dev wlp0s20f3 parent 1: protocol all u32 match u8 0 0  action mirred egress mirror dev dummy0
+ tc qdisc show 
+
+
+
+## bridges, vxlan:
 
 [How to Configuration VXLAN in Ubuntu 16.04](https://createnetech.tistory.com/3)
 
