@@ -8,9 +8,7 @@
 
 [Bridged interfaces and VLAN tags](https://unix.stackexchange.com/questions/546136/bridged-interfaces-and-vlan-tags)
 
-[Port mirroring with Linux bridges](https://unix.stackexchange.com/questions/335284/how-can-we-create-multiple-dummy-interfaces-on-linux)
-
-
+**[Port mirroring with Linux bridges](https://backreference.org/2014/06/17/port-mirroring-with-linux-bridges/index.html)**
  tc qdisc show
  tc qdisc show dev wlp0s20f3
 
