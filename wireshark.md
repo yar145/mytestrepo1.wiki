@@ -10,3 +10,6 @@ Open Launchpad, click Other, and launch a terminal to run this command in Mac OS
 nano ~/.bash_profile
 
 **export SSLKEYLOGFILE=~/.ssl-key.log**
+
+
+[Port mirroring with Linux bridges](**[Port mirroring with Linux bridges](https://backreference.org/2014/06/17/port-mirroring-with-linux-bridges/index.html)**)
