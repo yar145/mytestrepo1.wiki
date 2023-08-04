@@ -65,4 +65,12 @@ SFDataCorrelator | Processes various (event) data streams and correlates receive
 -- | --
 
 
+[Database Integrity Check Failed on FirePOWER](https://www.speaknetworks.com/database-integrity-check-failed-on-firepower/)
 
+Repair Database Integrity
+pmtool disablebyid SFDataCorrelator
+pmtool status | grep -i SFD
+
+repair_table.pl -farms rna_flow_stats
+
+mysql -padmin sfsnort -e "DROP TABLE rna_flow_stats_1455819600"
