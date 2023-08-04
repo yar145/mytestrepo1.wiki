@@ -200,8 +200,17 @@ DHCP proxy the broadcast will convert into unicast and send to Server directly (
 
 [Cisco Wireless Controller Configuration Guide, Release 8.5](https://www.cisco.com/c/en/us/td/docs/wireless/controller/8-5/config-guide/b_cg85/high_availability.html)
 
+[Cisco WLC or AP device certificate expired - what you can do](https://www.wiresandwi.fi/blog/cisco-wlc-or-ap-device-certificate-expired-what-you-can-do)
 
+[Lightweight AP - Fail to create CAPWAP/LWAPP connection due to certificate expiration](https://community.cisco.com/t5/wireless-mobility-knowledge-base/lightweight-ap-fail-to-create-capwap-lwapp-connection-due-to/ta-p/3155111)
 
+[WLC 5508 Failure to upgrade code](https://community.cisco.com/t5/wireless/wlc-5508-failure-to-upgrade-code/td-p/1582692/page/3)
+
+[Troubleshoot Certificate Installation on WLC](https://www.cisco.com/c/en/us/support/docs/wireless/wireless-lan-controller-software/215425-troubleshoot-certificate-installation-on.html)
+
+[[Tutorial] Upgrading the firmware on a Cisco 5508 Wireless LAN Controller](https://jackstromberg.com/2014/04/tutorial-upgrading-the-firmware-on-a-cisco-5508-wireless-lan-controller/)
+
+[How do I install a certificate onto Cisco WLAN Controller (WLC)?](https://knowledge.digicert.com/quovadis/ssl-certificates/ssl-installation/how-do-i-install-a-certificate-onto-cisco-wlan-controller-wlc.html)
 
 
 
