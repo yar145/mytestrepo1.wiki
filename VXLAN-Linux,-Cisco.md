@@ -68,6 +68,55 @@ OTV
 [Trying to setup OTV on ASR1000 between two sites.](https://community.cisco.com/t5/switching/trying-to-setup-otv-on-asr1000-between-two-sites/td-p/2567294)
 
 
+
+## Linux L2TP ethernet pseudowires
+[Linux L2TP ethernet pseudowires](https://remote-lab.net/linux-l2tp-ethernet-pseudowires)
+root@tun01:~# echo 1 > /proc/sys/net/ipv4/ip_forward
+root@tun02:~# echo 1 > /proc/sys/net/ipv4/ip_forward
+root@tun-inet:~# echo 1 > /proc/sys/net/ipv4/ip_forward
+
+root@tun01:~# modprobe l2tp_eth
+root@tun01:~# ip l2tp add tunnel tunnel_id 1000 peer_tunnel_id 2000 encap udp local 1.1.1.2 remote 2.2.2.2 udp_sport 6000 udp_dport 5000
+root@tun01:~# ip l2tp add session tunnel_id 1000 session_id 3000 peer_session_id 4000
+root@tun01:~# ip l2tp show tunnel
+
+
+root@tun02:~# modprobe l2tp_eth
+root@tun02:~# ip l2tp add tunnel tunnel_id 2000 peer_tunnel_id 1000 encap udp local 2.2.2.2 remote 1.1.1.2 udp_sport 5000 udp_dport 6000
+root@tun02:~# ip l2tp add session tunnel_id 2000 session_id 4000 peer_session_id 3000
+root@tun02:~# ip l2tp show tunnel
+
+root@tun01:~# ip a s dev l2tpeth0
+root@tun02:~# ip a s dev l2tpeth0
+
+root@tun01:~# aptitude install bridge-utils
+root@tun02:~# aptitude install bridge-utils
+root@tun01:~# brctl addbr l2tp
+root@tun02:~# brctl addbr l2tp
+root@tun01:~# brctl addif l2tp eth1 l2tpeth0
+root@tun02:~# brctl addif l2tp eth1 l2tpeth0
+root@tun01:~# brctl show
+bridge name	        bridge id	    STP enabled	     interfaces
+l2tp		  8000.1a8f6e043fa3           no		            eth1 l2tpeth0
+root@tun01:~# ip l set dev l2tpeth0 up
+root@tun01:~# ip l set dev l2tp up
+root@tun02:~# ip l set dev l2tpeth0 up
+root@tun02:~# ip l set dev l2tp up
+
+root@host01:~# nuttcp 192.168.0.4
+nuttcp-t: v6.1.2: Error: server not ACKing data
+
+
+1500B=20B(IP_HEADER)+8B(UDP_HEADER)+12B(L2TP_HEADER)+14B(ETH_HEADER)+20B(IP_HEADER)+20B(TCP_HEADER)+PAYLOAD => PAYLOAD=1406B
+
+root@tun01:~# ip link set eth1 mtu 1446
+root@tun01:~# iptables -A FORWARD -p tcp --tcp-flags SYN,RST SYN -m tcpmss --mss 1406:1536 -j TCPMSS --set-mss 1406
+root@tun02:~# ip link set eth1 mtu 1446
+root@tun02:~# iptables -A FORWARD -p tcp --tcp-flags SYN,RST SYN -m tcpmss --mss 1406:1536 -j TCPMSS --set-mss 1406
+root@host01:~# nuttcp 192.168.0.4
+   45.7992 MB /  10.05 sec =   38.2292 Mbps 15 %TX 30 %RX 0 retrans 1.89 msRTT
+
+
 ## L2TPv3
 
 [L2 Bridging Across an L3 Network Configuration Example](https://www.cisco.com/c/en/us/support/docs/ip/layer-two-tunnel-protocol-l2tp/116266-configure-l2-00.html)
