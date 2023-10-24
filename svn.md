@@ -32,3 +32,42 @@ sudo systemctl restart httpd
 sudo firewall-cmd --add-service=http --permanent
 sudo firewall-cmd --reload
 Open your web browser and type [http://server_ip_or_hostname/svn/myrepo](https://computingforgeeks.com/)
+
+[nstalling and Configuring Subversion for Version Control](https://docs.oracle.com/en/middleware/fusion-middleware/12.2.1.3/maven/installing-and-configuring-subversion-version-control.html#GUID-6AB30715-4589-4570-8F8F-0B1AF9262AE2)
+
+[How to backup and restore all the source code in svn?](https://stackoverflow.com/questions/1403115/how-to-backup-and-restore-all-the-source-code-in-svn)
+6
+
+This is what I use:
+
+#!/bin/bash
+
+mkdir /tmp/backup_svn
+
+for dir in /var/www/svn/*/
+    do
+        dir=${dir%*/}
+        svnadmin dump "${dir}" > "/tmp/backup_svn/${dir##*/}.dmp"
+    echo "--- Dump ${dir##*/} done!"
+done
+To restore the dump you need to create de repo folder before:
+
+svnadmin create /var/www/svn/test
+And them:
+
+svnadmin load /var/www/svn/test/ < /tmp/backup_svn/test.dmp
+This method will restore all revisions/tags/branches in your repository.
+
+
+[SVN Repositories Backup and Restore](https://www.saas-secure.com/svn-hosting/svn-dump-restore.html)
+
+[Install Apache Subversion on Ubuntu 20.04](https://www.vultr.com/docs/install-apache-subversion-on-ubuntu-20-04/)
+
+[How to Install and Configure Apache Subversion(SVN) In Linux?](https://www.geeksforgeeks.org/how-to-install-and-configure-apache-subversionsvn-in-linux/)
+
+[Installing an SVN Server](https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/codesys_svn/topics/_svn_server.htm)
+
+[Configuring Apache for Subversion](https://codebeamer.com/cb/wiki/32850)
+
+[Repositories access control with apache, mod_dav_svn and mod_perl](https://codebeamer.com/cb/wiki/32850)
+
