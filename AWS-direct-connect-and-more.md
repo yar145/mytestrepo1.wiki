@@ -93,5 +93,8 @@ PACKET CAPTURE
 [When VPC Flow Logs Aren’t Enough](https://itnext.io/debugging-complex-networking-issues-with-elb-and-other-aws-managed-services-8d2ff9822fbe)
 
 
-Sitelink
+## Sitelink
 [Introducing AWS Direct Connect SiteLink](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-direct-connect-sitelink/)
+
+
+[AWS Direct Connect and Direct Connect Gateway Scale Limits](https://netjoints.com/aws-direct-connect-and-direct-connect-gateway-limitations/)
