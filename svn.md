@@ -71,3 +71,25 @@ This method will restore all revisions/tags/branches in your repository.
 
 [Repositories access control with apache, mod_dav_svn and mod_perl](https://codebeamer.com/cb/wiki/32850)
 
+
+
+## Examining History
+
+[Examining History](https://svnbook.red-bean.com/en/1.7/svn.tour.history.html)
+
+
+### how extract previous versions of those files
+
+[How do I view an older version of an SVN file?](https://stackoverflow.com/questions/4218859/how-do-i-view-an-older-version-of-an-svn-file)
+
+svn update -r 666 file
+
+to compare the file of the current working revision with the same file of another revision.
+
+$ svn diff -r34 file
+
+To directly answer the question of how to "get a copy of that file":
+
+svn cat -r 666 file > file_r666
+
+[SVN Getting all revisions of a file](https://superuser.com/questions/160054/svn-getting-all-revisions-of-a-file)
