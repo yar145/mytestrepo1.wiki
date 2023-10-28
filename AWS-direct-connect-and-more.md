@@ -34,7 +34,7 @@ One of the main use cases for private IP VPN over AWS Direct Connect is helping 
 
 [Private IP VPN with AWS Direct Connect](https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html)
 
-
+[AWS Direct Connect quotas](https://docs.aws.amazon.com/directconnect/latest/UserGuide/limits.html)
 
 ## AWS Direct Connect route limit
 [AWS Direct Connect route limit](https://repost.aws/questions/QURPt7zKeWSr6-JvM5YQSgvA/aws-direct-connect-route-limit)
@@ -91,3 +91,7 @@ PACKET CAPTURE
 [AWS VPC Traffic Mirroring Walkthrough](https://www.packetmischief.ca/2020/04/06/aws-vpc-traffic-mirroring-walkthrough/)
 
 [When VPC Flow Logs Aren’t Enough](https://itnext.io/debugging-complex-networking-issues-with-elb-and-other-aws-managed-services-8d2ff9822fbe)
+
+
+Sitelink
+[Introducing AWS Direct Connect SiteLink](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-direct-connect-sitelink/)
