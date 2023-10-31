@@ -136,3 +136,33 @@ openssl pkcs12 -nokeys -clcerts -in default.p12 -out usercert.pem
 openssl pkcs12 -nokeys -cacerts -in default.p12 -out userca.pem
 
 
+## How Add LDAP server certificate to trusted list and enable certificate verification
+
+[## How Add LDAP server certificate to trusted list and enable certificate verification](## How Add LDAP server certificate to trusted list and enable certificate verification)
+
+cp ldapserver.example.com.pem /etc/pki/ca-trust/source/anchors/ldapserver.example.com.crt
+
+update-ca-trust extract
+
+see also   /etc/pki/ca-trust/source/README:
+
+This directory /etc/pki/ca-trust/source/ contains CA certificates and
+trust settings in the PEM file format. The trust settings found here will be
+interpreted with a high priority - higher than the ones found in
+/usr/share/pki/ca-trust-source/.
+
+=============================================================================
+QUICK HELP: To add a certificate in the simple PEM or DER file formats to the
+            list of CAs trusted on the system:
+
+            Copy it to the
+                    /etc/pki/ca-trust/source/anchors/
+            subdirectory, and run the
+                    update-ca-trust
+            command.
+
+            If your certificate is in the extended BEGIN TRUSTED file format,
+            then place it into the main source/ directory instead.
+=============================================================================
+
+
