@@ -147,3 +147,12 @@ You also cannot use php_value in .htaccess file, but you have to use the .user.i
 
 
 [how use import script which in path '/usvn/library/tools/usvn-import-svn-repositories.php #61](https://github.com/usvn/usvn/issues/61)
+
+
+
+## zend
+
+[LDAP Authentication](https://docs.zendframework.com/zend-authentication/adapter/ldap/)
+
+[Introduction to Zend\Ldap](https://zf2-docs.readthedocs.io/en/latest/modules/zend.ldap.introduction.html)
+
