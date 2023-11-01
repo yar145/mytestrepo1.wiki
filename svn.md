@@ -95,6 +95,10 @@ svn cat -r 666 file > file_r666
 [SVN Getting all revisions of a file](https://superuser.com/questions/160054/svn-getting-all-revisions-of-a-file)
 
 
+[Subversion Apache LDAP](https://www.port389.org/docs/389ds/howto/howto-subversion-apache-ldap.html)
+
+
+
 ## USVN
 
 [User-Friendly USVN ](https://www.usvn.info/)
