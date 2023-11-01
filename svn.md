@@ -114,6 +114,16 @@ svn cat -r 666 file > file_r666
 
 [Install Apache Subversion & USVN on CentOS 7](https://www.centlinux.com/2018/07/apache-subversion-usvn-install-on-centos-7.html)
 
+# mv usvn-1.0.7 usvn
+# cd usvn
+# mkdir files
+# chmod -R g+w {public,config,files}
+# chgrp -R apache /var/www/html/usvn
+# semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/html/usvn/public(/.*)?"
+# semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/html/usvn/config(/.*)?"
+# semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/html/usvn/files(/.*)?"
+# restorecon -R /var/www/html/usvn
+
 **how to switch apache  back to prefork MPM oracle linux 8**
 
 To switch to prefork MPM on Apache/2.4.7 (like the previous version of Apache), do this in /etc/httpd/conf/httpd.conf:
