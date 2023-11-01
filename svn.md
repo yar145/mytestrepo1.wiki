@@ -97,4 +97,33 @@ svn cat -r 666 file > file_r666
 
 ## USVN
 
+[User-Friendly USVN ](https://www.usvn.info/)
+
+[PHP Packages for Oracle Linux](https://yum.oracle.com/oracle-linux-php.html#UpdatingPHP)
+
+
+
+
+**how to switch apache  back to prefork MPM oracle linux 8**
+
+To switch to prefork MPM on Apache/2.4.7 (like the previous version of Apache), do this in /etc/httpd/conf/httpd.conf:
+
+LoadModule mpm_prefork_module modules/mod_mpm_prefork.so   
+#LoadModule mpm_event_module modules/mod_mpm_event.so
+
+[mod_php missing from /etc/httpd/modules after installing it](https://unix.stackexchange.com/questions/730771/mod-php-missing-from-etc-httpd-modules-after-installing-it)
+0
+
+Since EL-8, php-fpm is used by default
+
+mod_php is still provided, but need to switch apache to use old "prefork" MPM (bad for performance and security)
+
+Since EL-9, mod_php is not more provided (in official Repository)
+
+Using php-fpm, you can't use php_value in apache configuration, but you have to use it in pool configuration (/etc/php-fpm.d/www.conf for the default one)
+
+You also cannot use php_value in .htaccess file, but you have to use the .user.ini file.
+
+
+
 [how use import script which in path '/usvn/library/tools/usvn-import-svn-repositories.php #61](https://github.com/usvn/usvn/issues/61)
