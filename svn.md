@@ -93,3 +93,8 @@ To directly answer the question of how to "get a copy of that file":
 svn cat -r 666 file > file_r666
 
 [SVN Getting all revisions of a file](https://superuser.com/questions/160054/svn-getting-all-revisions-of-a-file)
+
+
+## USVN
+
+[how use import script which in path '/usvn/library/tools/usvn-import-svn-repositories.php #61](https://github.com/usvn/usvn/issues/61)
