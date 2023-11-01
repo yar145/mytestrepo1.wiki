@@ -103,10 +103,16 @@ svn cat -r 666 file > file_r666
 
 [User-Friendly USVN ](https://www.usvn.info/)
 
+[User-friendly SVN](https://github.com/usvn/usvn)
+[usvn github](https://github.com/usvn/usvn/wiki/Installation)
+
 [PHP Packages for Oracle Linux](https://yum.oracle.com/oracle-linux-php.html#UpdatingPHP)
 
+[USVN installation](https://fan0o.wordpress.com/2012/10/24/usvn-installation/)
 
+[How to Install Subversion & USVN (Apache SVN) on CentOS 8](https://unixcop.com/how-to-install-subversion-usvn-apache-svn-on-centos-8/)
 
+[Install Apache Subversion & USVN on CentOS 7](https://www.centlinux.com/2018/07/apache-subversion-usvn-install-on-centos-7.html)
 
 **how to switch apache  back to prefork MPM oracle linux 8**
 
