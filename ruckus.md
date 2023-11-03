@@ -1,0 +1,21 @@
+[Cloudpath Enrollment System PEAP With Onboard RADIUS Server Configuration Guide, 5.11](https://docs.commscope.com/bundle/cloudpath-511-peap-onboard-radius-guide/page/GUID-E88ABB3C-930D-4727-B956-454C01C0191D.html)
+
+You can use PEAP authentication with the Cloudpath onboard RADIUS server. Only Active Directory (AD) authentication servers are supported with this PEAP implementation.
+
+Advantages of using Cloudpath PEAP with AD include:
+It removes the requirement to deploy NPS as a RADIUS server in front of AD for 802.1X EAP-PEAP credential-based authentication.
+It provides a consolidated approach to migrating users from EAP-PEAP to EAP-TLS .
+With this type of authentication, you can set up any number of active directories to which your Cloudpath system can communicate. You then configure the Cloudpath onboard RADIUS server to support PEAP. You can also configure an unlimited number of policies, but only one policy will be assigned to a user, depending on which criteria that you specify matches a given user trying to connect to Cloudpath. For each policy, you assign a RADIUS attribute group that can contain many attributes including VLAN ID.
+
+The basic steps to follow to use PEAP with the Cloudpath onboard RADIUS server are:
+
+Set up your active directory servers.
+[Creating An Authorization Server](https://docs.commscope.com/bundle/cloudpath-511-peap-onboard-radius-guide/page/GUID-07BB9BE6-8E8A-4A6F-B84A-01E9F667F62D.html#GUID-07BB9BE6-8E8A-4A6F-B84A-01E9F667F62D): This section covers the requirements to set up at least one authorization server.
+[Adding an Active Directory Authentication Server](https://docs.commscope.com/bundle/cloudpath-511-peap-onboard-radius-guide/page/GUID-A021CBD2-89BF-4748-8F10-533AEC70D70E.html#GUID-A021CBD2-89BF-4748-8F10-533AEC70D70E): This section describes how to add a server to the PEAP configuration within the RADIUS Server portion of the Cloudpath UI.
+[Adding Policies to RADIUS Server Configuration](https://docs.commscope.com/bundle/cloudpath-511-peap-onboard-radius-guide/page/GUID-92B0DEA7-2CD8-46CE-B672-C9ACCE2B4C54.html#GUID-92B0DEA7-2CD8-46CE-B672-C9ACCE2B4C54): This section describes how to add policies to the PEAP configuration within the RADIUS Server portion of the Cloudpath UI.
+[Checking a User Record](https://docs.commscope.com/bundle/cloudpath-511-peap-onboard-radius-guide/page/GUID-9669E880-9D88-4D5E-A93A-497A29825743.html#GUID-9669E880-9D88-4D5E-A93A-497A29825743): This section shows you how to view information about users who have been enrolled or attempted to enroll into the Cloudpath system using this PEAP authentication process.
+
+
+[Cloudpath Enrollment System PEAP With an External RADIUS Server ŽnĮŐƵƌĂƟŽn Guide, 5.7](https://support.alcadis.nl/Support_files/Ruckus/Cloudpath//Manuals/Cloudpath%20ES%205.7.x/Cloudpath%20ES%205.7.4774/cp-5.7-peap-guide.pdf)
+
+[Cloudpath Enrollment System PEAP With Onboard RADIUS Server ŽnĮŐƵƌĂƟŽn Guide, 5.7](https://support.alcadis.nl/Support_files/Ruckus/Cloudpath//Manuals/Cloudpath%20ES%205.7.x/Cloudpath%20ES%205.7.4732/cp-5.7-peap-onboard-radius-config-guide.pdf)
