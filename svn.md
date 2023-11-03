@@ -156,3 +156,102 @@ You also cannot use php_value in .htaccess file, but you have to use the .user.i
 
 [Introduction to Zend\Ldap](https://zf2-docs.readthedocs.io/en/latest/modules/zend.ldap.introduction.html)
 
+## Subversion with LDAP
+
+[Subversion with LDAP](https://odo.lv/Recipes/SubversionWithLDAP)
+
+Install SVN and activate authentication modules:
+
+apt-get install subversion libapache2-svn
+a2enmod ldap
+Add a virtual directory to Apache with LDAP configuration in /etc/apache2/mods-available/dav_svn.conf:
+
+<Location "/svn">
+    DAV svn
+    SVNParentPath /home/svn
+    AuthType Basic
+    AuthBasicProvider ldap
+    AuthName "Subversion repository"
+    AuthzLDAPAuthoritative off
+    AuthLDAPURL "ldap://RIGDC1001.GDNEurope.com:389/dc=GDNEurope,dc=com?sAMAccountName?sub?(objectClass=*)
+    AuthLDAPBindDN  "Name Surname"
+    #AuthUserFile /etc/svn-passwd
+    AuthLDAPBindPassword user-password
+# uncomment this to allow anonymous "checkout".
+#<LimitExcept GET PROPFIND OPTIONS REPORT>
+    Require valid-user
+#</LimitExcept>
+    AuthzSVNAccessFile /etc/svn-acl
+</Location>
+AuthLDAPBindDN, AuthLDAPBindPassword - used to connect to AD
+
+restart Apache:
+
+/etc/init.d/apache2 restart
+Create a subversion repository, if you haven't done it previously;
+Now you can access SVN using your domain login (name.surname, password).
+
+[LDAP авторизация в SVN с помощью Apache](https://habr.com/ru/articles/73403/)
+
+[Subversion Apache LDAP](https://www.port389.org/docs/389ds/howto/howto-subversion-apache-ldap.html)
+
+
+<---------------     /etc/httpd/conf.d/svn-ldap.conf    -------------->    
+<IfDefine SVN>
+ # Work around authz and SVNListParentPath issue    
+ RedirectMatch ^(/svn)$ $1/    
+ # Enable Subversion logging    
+ CustomLog logs/svn_logfile "%t %u %{SVN-ACTION}e" env=SVN-ACTION    
+ # Load Subversion Apache Modules    
+  <IfModule !mod_dav_svn.c>
+   LoadModule dav_svn_module       modules/mod_dav_svn.so    
+  </IfModule>
+  <IfDefine SVN_AUTHZ>
+    <IfModule !mod_authz_svn.c>
+     LoadModule authz_svn_module     modules/mod_authz_svn.so    
+    </IfModule>
+  </IfDefine>
+  <Location /svn>
+  # Enable Subversion    
+  DAV svn    
+  # Require SSL    
+  # See NOTE #1 for explanation    
+  # RequireSSL    
+  # Directory containing all repository for this path    
+  SVNParentPath /svn    
+  # List repositories colleciton    
+  SVNListParentPath On    
+  # Enable WebDAV automatic versioning    
+  SVNAutoversioning On    
+  # Repository Display Name    
+  SVNReposName "Subversion Repository"    
+  # Do basic password authentication in the clear    
+  AuthType Basic    
+  # The name of the protected area or "realm"    
+  AuthName "Subversion Repository"    
+  # Make LDAP the authentication mechanism    
+  AuthBasicProvider ldap    
+  # Make LDAP authentication is final    
+  AuthzLDAPAuthoritative on    
+  # Bind LDAP server using 'svn' account    
+  AuthLDAPBindDN "uid=svn,CN=sysaccounts,CN=etc,DC=example,DC=com"    
+  # This is the password for the AuthLDAPBindDN user    
+  AuthLDAPBindPassword password    
+  # The LDAP query URL -- NOTE: LDAP using SSL    
+  AuthLDAPURL "ldaps://ipa.example.com/CN=users,CN=accounts,DC=example,DC=com?uid,nsAccountLock?sub?(ObjectClass=*)"    
+  # Not exactly sure if this does anything...    
+  # See NOTE #2 for explanation    
+  Require ldap-attribute nsAccountLock!="true"    
+  # Require a valid user    
+  Require valid-user    
+  # Authorization file    
+  AuthzSVNAccessFile /svn/svn.acl    
+  </Location>
+  <Directory /svn>
+   Options +Indexes FollowSymLinks    
+   AllowOverride All    
+   Order Allow,Deny    
+   Allow from all    
+  </Directory>
+</IfDefine>
+
