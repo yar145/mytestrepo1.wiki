@@ -261,4 +261,12 @@ Note: IPA 4.0 is going to change the default stance on data from nearly everythi
 
 [V4/ntpd deprecation/chronyd support](https://www.freeipa.org/page/V4/ntpd_deprecation/chronyd_support)
 
+[Chapter 17. Uninstalling an IdM client](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/installing_identity_management/uninstalling-an-ipa-client_installing-identity-management)
 
+Oracle linux
+[Install FreeIPA Server on Oracle Linux](https://docs.oracle.com/en/learn/ol-freeipa/index.html#introduction)
+
+Red Hat 9
+[RedHat 9 Chapter 2. Installing an IdM server: With integrated DNS, with an integrated CA as the root CA](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/installing_identity_management/installing-an-ipa-server-with-integrated-dns_installing-identity-management)
+
+[Red Hat 8Installing Identity Management (Red Hat 8)](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/installing_identity_management/index)
