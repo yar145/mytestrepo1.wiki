@@ -19,3 +19,9 @@ Set up your active directory servers.
 [Cloudpath Enrollment System PEAP With an External RADIUS Server ŽnĮŐƵƌĂƟŽn Guide, 5.7](https://support.alcadis.nl/Support_files/Ruckus/Cloudpath//Manuals/Cloudpath%20ES%205.7.x/Cloudpath%20ES%205.7.4774/cp-5.7-peap-guide.pdf)
 
 [Cloudpath Enrollment System PEAP With Onboard RADIUS Server ŽnĮŐƵƌĂƟŽn Guide, 5.7](https://support.alcadis.nl/Support_files/Ruckus/Cloudpath//Manuals/Cloudpath%20ES%205.7.x/Cloudpath%20ES%205.7.4732/cp-5.7-peap-onboard-radius-config-guide.pdf)
+
+[How to use external CA provided certificates for Wired 802.1x authentication with Cloudpath ES.](https://community.ruckuswireless.com/t5/RUCKUS-Self-Help/How-to-use-external-CA-provided-certificates-for-Wired-802-1x/m-p/46271)
+
+[Employee With IT Asset Authenticated to AD Group](https://docs.commscope.com/bundle/cloudpath-59r4-deployment-admin-guide/page/GUID-E5E67A08-1846-4D19-90D5-A11F2496FA18.html)
+
+[Employee With Personal Device Authenticated to AD Group](https://docs.commscope.com/bundle/cloudpath-59r4-deployment-admin-guide/page/GUID-18EA69B9-673F-402A-9054-E3ED7ABDCB16.html)
