@@ -28,9 +28,14 @@ Set up your active directory servers.
 
 
 
-**cloudpath**
+## Cloudpath
 
 ssh cpn_service@cloudpathserver  -p 8022
 
 [Command Reference](https://support.alcadis.nl/Support_files/Ruckus/Cloudpath//Manuals/Cloudpath%20ES%205.0.x/Cloudpath%20ES%205.0.3297/CommandReference.pdf)
 
+From the command-line configuration utility, enter the console command to access
+the Linux shell. From the Linux shell, enter the config command to access the
+command-line configuration utility.
+
+**console**
