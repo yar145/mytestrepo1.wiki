@@ -25,3 +25,12 @@ Set up your active directory servers.
 [Employee With IT Asset Authenticated to AD Group](https://docs.commscope.com/bundle/cloudpath-59r4-deployment-admin-guide/page/GUID-E5E67A08-1846-4D19-90D5-A11F2496FA18.html)
 
 [Employee With Personal Device Authenticated to AD Group](https://docs.commscope.com/bundle/cloudpath-59r4-deployment-admin-guide/page/GUID-18EA69B9-673F-402A-9054-E3ED7ABDCB16.html)
+
+
+
+**cloudpath**
+
+ssh cpn_service@cloudpathserver  -p 8022
+
+[Command Reference](https://support.alcadis.nl/Support_files/Ruckus/Cloudpath//Manuals/Cloudpath%20ES%205.0.x/Cloudpath%20ES%205.0.3297/CommandReference.pdf)
+
