@@ -39,3 +39,21 @@ the Linux shell. From the Linux shell, enter the config command to access the
 command-line configuration utility.
 
 **console**
+
+
+[Managing the New Wireless Network (IEEE 802.11) Policies Settings](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh994701(v=ws.11))
+
+[Configure EAP profiles and settings in Windows](https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/configure-eap-profiles?tabs=netsh-wifi%2Cpowershell-vpn%2Csettings-wifi%2Cgroup-policy-wifi#xml-profiles)
+
+[Configure EAP profiles and settings in Windows](https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/configure-eap-profiles?tabs=netsh-wifi%2Cpowershell-vpn%2Csettings-wifi%2Cgroup-policy-wifi)
+
+
+
+netsh wlan show profiles | Shows all Wi-Fi profiles, including the profile name.
+netsh wlan show profiles name="ProfileName" | Shows detailed information about a specific Wi-Fi profile
+netsh wlan export profile name="ProfileName" folder="C:\Profiles" | Exports a Wi-Fi profile to the specified folder. The folder must exist.
+netsh wlan add profile filename="C:\Profiles\ProfileName.xml" | Adds a Wi-Fi profile from the specified file.
+netsh wlan delete profile name="ProfileName" | Deletes a Wi-Fi profile.
+
+
+
