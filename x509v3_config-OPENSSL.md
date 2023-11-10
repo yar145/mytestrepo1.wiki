@@ -165,5 +165,18 @@ QUICK HELP: To add a certificate in the simple PEM or DER file formats to the
             then place it into the main source/ directory instead.
 =============================================================================
 
+## Certificate transformation
+
 How get sha certificate fingerprint 
+
 openssl x509  cert.pem  -text -noout -fingerprint -sha1 -inform pem
+
+How form pksc12 from pem (without password)
+
+openssl pkcs12 -export -out slw-private.p12 -in slw-private.pem -inkey slw-private.key -passout pass: -nokeys
+
+
+How get certificate in der format from pem
+
+openssl x509 -outform der -in slv.pem -out slv.der
+
