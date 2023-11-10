@@ -165,4 +165,5 @@ QUICK HELP: To add a certificate in the simple PEM or DER file formats to the
             then place it into the main source/ directory instead.
 =============================================================================
 
-
+How get sha certificate fingerprint 
+openssl x509  cert.pem  -text -noout -fingerprint -sha1 -inform pem
