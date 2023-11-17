@@ -50,9 +50,13 @@ command-line configuration utility.
 
 
 netsh wlan show profiles | Shows all Wi-Fi profiles, including the profile name.
+
 netsh wlan show profiles name="ProfileName" | Shows detailed information about a specific Wi-Fi profile
+
 netsh wlan export profile name="ProfileName" folder="C:\Profiles" | Exports a Wi-Fi profile to the specified folder. The folder must exist.
+
 netsh wlan add profile filename="C:\Profiles\ProfileName.xml" | Adds a Wi-Fi profile from the specified file.
+
 netsh wlan delete profile name="ProfileName" | Deletes a Wi-Fi profile.
 
 
