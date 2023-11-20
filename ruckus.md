@@ -26,6 +26,36 @@ Set up your active directory servers.
 
 [Employee With Personal Device Authenticated to AD Group](https://docs.commscope.com/bundle/cloudpath-59r4-deployment-admin-guide/page/GUID-18EA69B9-673F-402A-9054-E3ED7ABDCB16.html)
 
+## RKL
+## Ruckus SZ
+
+[RADIUS ACCOUNTING MESSAGES FROM RUCKUS NETWORKS MISSING DEVICE IP ADDRESS](https://jimswirelessworld.wordpress.com/2022/05/06/radius-accounting-messages-from-ruckus-networks-missing-device-ip-address/)
+
+![image](https://github.com/yar145/mytestrepo1/assets/103827443/3c6c7178-a769-46db-86f1-fc43bdcfa9d6)
+
+config
+zone Demo
+wlan Dot1XDemo
+no eap-acct-ip-attr-ignore
+
+
+from show:
+...
+Authentication & Accounting Service   
+   ----------------------------------------------------------------   
+   Authentication Service      : ise   
+                                 Use SCG as Proxy : Enabled   
+                                                  
+   Accounting Service          : ise   
+                                 Use SCG as Proxy : Disabled   
+                                 Send interim update : 5 minutes   
+   
+   Eap Acct Ip Attr Ignore : Disabled   
+
+
+![image](https://github.com/yar145/mytestrepo1/assets/103827443/f5efbf6e-b242-4958-9919-f242fbf32a29)
+
+
 
 
 ## Cloudpath
