@@ -216,6 +216,8 @@ DHCP proxy the broadcast will convert into unicast and send to Server directly (
 
 ## ISE
 
+[Perform Password Recovery for ISE Command Line Interface (CLI)](https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine/200568-ISE-Password-Recovery-Mechanisms.html)
+
 [Cisco ISE Machine Authentication ](https://community.cisco.com/t5/network-access-control/cisco-ise-machine-authentication/td-p/4119063)
 
 [CISCO ISE Machine authentication](https://www.rbc.ua/rus/news/okupanti-vdarili-raketoyu-budinku-kulturi-1689930400.html)
