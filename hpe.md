@@ -19,5 +19,6 @@ Command: aggregate ip-address { mask | mask-length } [ as-set | attribute-policy
 
 [HP 5820 Switch Series - BGP Configuration: BGP Configuration Examples](https://support.hpe.com/hpesc/public/docDisplay?docId=c03212598&docLocale=en_US)
 
+## Upgrade
 
-
+<hpl1>boot-loader file flash:/5520HI-CMW710-R6530P03.ipe  slot 1 main
