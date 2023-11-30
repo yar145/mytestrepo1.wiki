@@ -240,4 +240,6 @@ supplicant
 
 sc config dot3svc start= demand
 
+## EAP-TEAP
 
+[TEAP for Windows 10 using Group Policy and ISE TEAP Configuration](https://community.cisco.com/t5/security-knowledge-base/teap-for-windows-10-using-group-policy-and-ise-teap/ta-p/4134289/show-comments/true)
