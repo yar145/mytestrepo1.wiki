@@ -1,0 +1,1 @@
+[Замена термостата на Volkswagen Passat B4, двигатель 1Z](https://vwts.ru/forum/topic/177058/)
