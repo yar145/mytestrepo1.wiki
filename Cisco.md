@@ -216,6 +216,8 @@ DHCP proxy the broadcast will convert into unicast and send to Server directly (
 
 ## ISE
 
+[ISE ERS API Examples](https://community.cisco.com/t5/security-knowledge-base/ise-ers-api-examples/ta-p/3622623)
+
 [Perform Password Recovery for ISE Command Line Interface (CLI)](https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine/200568-ISE-Password-Recovery-Mechanisms.html)
 
 [Cisco ISE Machine Authentication ](https://community.cisco.com/t5/network-access-control/cisco-ise-machine-authentication/td-p/4119063)
@@ -240,6 +242,17 @@ supplicant
 
 sc config dot3svc start= demand
 
+
+
 ## EAP-TEAP
 
 [TEAP for Windows 10 using Group Policy and ISE TEAP Configuration](https://community.cisco.com/t5/security-knowledge-base/teap-for-windows-10-using-group-policy-and-ise-teap/ta-p/4134289/show-comments/true)
+
+
+## 802.1x supplicant
+
+[Configuring 802.1x Authentication for Windows Deployment](https://www.asquaredozen.com/2018/07/29/configuring-802-1x-authentication-for-windows-deployment/)
+
+[Configuring 802.1x Authentication for Windows Deployment – Part 1 – Building an 802.1x Computer Authentication Script](https://www.asquaredozen.com/2018/07/29/configuring-802-1x-authentication-for-windows-deployment-part-1-building-an-802-1x-computer-authentication-script/)
+
+
