@@ -216,6 +216,8 @@ DHCP proxy the broadcast will convert into unicast and send to Server directly (
 
 ## ISE
 
+[Cisco ISE: Wired 802.1X Deployment in Monitor Mode](https://www.lookingpoint.com/blog/cisco-ise-wired-802.1x-deployment-monitormode)
+
 [ISE ERS API Examples](https://community.cisco.com/t5/security-knowledge-base/ise-ers-api-examples/ta-p/3622623)
 
 [Perform Password Recovery for ISE Command Line Interface (CLI)](https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine/200568-ISE-Password-Recovery-Mechanisms.html)
