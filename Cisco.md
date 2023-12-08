@@ -244,6 +244,14 @@ supplicant
 
 sc config dot3svc start= demand
 
+[MAC Authentication Bypass](https://myitmicroblog.svbtle.com/mac-authentication-bypass)
+
+The second option for mab is using EAP-MD5 authentication. The password (mac address) is encrypted but from security perspective it doesn’t improve anything.
+
+interface FastEthernet1/0/2
+ mab eap
+You should remember that now the device has to be in ‘hosts’ database with username and password = mac address. Be careful with password because it is case sensitive !
+
 
 
 ## EAP-TEAP
