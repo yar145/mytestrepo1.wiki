@@ -1,4 +1,4 @@
-
+[HP Switch Software - Using the CLI](https://support.hpe.com/hpesc/public/docDisplay?docId=c04725125&docLocale=en_US)
 
 [HP 5820 Switch Series - BGP Configuration: Controlling Route Distribution and Reception](https://support.hpe.com/hpesc/public/docDisplay?docId=emr_na-c03212539#N10011)
 
