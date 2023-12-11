@@ -365,6 +365,9 @@ Default: ipaNTSecurityIdentifier for IPA, objectSID for other servers.
 
 [ Adjusting ID ranges manually](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/adjusting-id-ranges-manually_configuring-and-managing-idm)
 
+[ Where is SID stored after ipa-adtrust-install?](https://freeipa-users.redhat.narkive.com/rCnXSfSy/where-is-sid-stored-after-ipa-adtrust-install)
+
+[How delete objectclass, value ipaNTSecurityIdentifier ipaNTHash ipaNTUserAttrs ](https://lists.fedoraproject.org/archives/list/freeipa-users@lists.fedorahosted.org/thread/4S4QQDC4FBVTA4GYWWVBPKGYN3MF4UJ6/)
 
 ## Import LDIF
 [Importing Data From an LDIF File](https://docs.oracle.com/cd/E19424-01/820-4809/ganwc/index.html)
