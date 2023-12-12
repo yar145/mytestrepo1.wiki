@@ -369,6 +369,8 @@ Default: ipaNTSecurityIdentifier for IPA, objectSID for other servers.
 
 [How delete objectclass, value ipaNTSecurityIdentifier ipaNTHash ipaNTUserAttrs ](https://lists.fedoraproject.org/archives/list/freeipa-users@lists.fedorahosted.org/thread/4S4QQDC4FBVTA4GYWWVBPKGYN3MF4UJ6/)
 
+[Chapter 12. Strengthening Kerberos security with PAC information](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/managing_idm_users_groups_hosts_and_access_control_rules/index#assembly_strengthening-kerberos-security-with-pac-information_managing-users-groups-hosts)
+
 ## Import LDIF
 [Importing Data From an LDIF File](https://docs.oracle.com/cd/E19424-01/820-4809/ganwc/index.html)
 
