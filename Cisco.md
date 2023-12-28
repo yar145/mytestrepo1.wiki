@@ -252,6 +252,7 @@ interface FastEthernet1/0/2
  mab eap
 You should remember that now the device has to be in ‘hosts’ database with username and password = mac address. Be careful with password because it is case sensitive !
 
+[ISE 2.7 Radius suppression and CTS](https://community.cisco.com/t5/network-access-control/ise-2-7-radius-suppression-and-cts/td-p/4950954)
 
 
 ## EAP-TEAP
