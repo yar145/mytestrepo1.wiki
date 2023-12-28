@@ -254,6 +254,9 @@ You should remember that now the device has to be in ‘hosts’ database with u
 
 [ISE 2.7 Radius suppression and CTS](https://community.cisco.com/t5/network-access-control/ise-2-7-radius-suppression-and-cts/td-p/4950954)
 
+[Configuring Cisco ISE MAB Policy Sets](https://niksec.com/configuring-cisco-ise-mab-policy-sets/)
+
+[Cisco ISE: Wired 802.1X Deployment in Monitor Mode](https://www.lookingpoint.com/blog/cisco-ise-wired-802.1x-deployment-monitormode)
 
 ## EAP-TEAP
 
