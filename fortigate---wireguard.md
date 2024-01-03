@@ -19,4 +19,5 @@
 
 [Deploying FortiGate-VM using Terraform](https://docs.fortinet.com/document/fortigate-public-cloud/7.4.0/aws-administration-guide/549991/deploying-fortigate-vm-using-terraform)
 
+[SD-WAN Transit Gateway Connect](https://docs.fortinet.com/document/fortigate-public-cloud/7.4.0/aws-administration-guide/14501/sd-wan-transit-gateway-connect)
 
