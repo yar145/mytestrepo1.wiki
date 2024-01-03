@@ -17,5 +17,6 @@
 [FortiGate Cloud](https://eucfgportal007.forticloud.com/com.fortinet.gwt.Main/Main.html?logoutUrl=/loginmgrlogin&locale=en_US)
 
 
+[Deploying FortiGate-VM using Terraform](https://docs.fortinet.com/document/fortigate-public-cloud/7.4.0/aws-administration-guide/549991/deploying-fortigate-vm-using-terraform)
 
 
