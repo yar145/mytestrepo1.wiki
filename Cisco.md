@@ -269,4 +269,20 @@ You should remember that now the device has to be in ‘hosts’ database with u
 
 [Configuring 802.1x Authentication for Windows Deployment – Part 1 – Building an 802.1x Computer Authentication Script](https://www.asquaredozen.com/2018/07/29/configuring-802-1x-authentication-for-windows-deployment-part-1-building-an-802-1x-computer-authentication-script/)
 
+## dot1x port configuration
+
+[dot1x / mab priority and order](https://community.cisco.com/t5/network-access-control/dot1x-mab-priority-and-order/td-p/3515280)
+
+order: mab dot1x
+
+priority: dot1x mab
+
+This made sense in our environment as we wanted to accommodate MAB devices quickly and not make them wait for dot1x timeout.  Using the priority allows for dot1x to overrule the MAB process if it sees EAPoL traffic. This assists with quick connection time as well for dot1x nodes.
+
+Issues we faced was that dot1x supplicants could not re-authenticate properly and send EoPLan packet to restart dot1x process. This occurred on Windows, MAC, native as well as AnyConnect supplicants. Only way we found at the time to resolve was to either change order to dot1x mab OR turn off re-auth.
+
+We just recently modified one of our AuthZ profiles to use cisco av-pair = termination-action-modifier=1 .
+
+This will have ISE instruct the switch to re-use the last successful method wether it was dot1x or mab for that session.
+
 
