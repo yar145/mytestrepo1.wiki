@@ -16,4 +16,11 @@
 
 ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no admin@fmc2
 
+[Кунг-фу стиля Linux: бесплатный VPN по SSH](https://habr.com/ru/companies/ruvds/articles/530944/)
+
+[VPN over SSH](https://wiki.archlinux.org/title/VPN_over_SSH)
+
+
+## IODINE
+[Iodine: DNS туннель через закрытый WiFi](https://habr.com/ru/articles/129097/)
 
