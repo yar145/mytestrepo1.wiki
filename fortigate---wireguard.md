@@ -21,3 +21,12 @@
 
 [SD-WAN Transit Gateway Connect](https://docs.fortinet.com/document/fortigate-public-cloud/7.4.0/aws-administration-guide/14501/sd-wan-transit-gateway-connect)
 
+## fortigate through CloudFormation
+
+[FortiOS FGCP AP HA (Single AZ) in AWS](https://github.com/fortinet/aws-cloudformation-templates/blob/main/FGCP/7.2/SingleAZ/README.md)
+
+[Deploying from BYOL AMI](https://docs.fortinet.com/document/fortigate-public-cloud/7.4.0/aws-administration-guide/287546/deploying-from-byol-ami)
+
+[SD-WAN Transit Gateway Connect](https://docs.fortinet.com/document/fortigate-public-cloud/7.4.0/aws-administration-guide/14501/sd-wan-transit-gateway-connect)
+
+[SD-WAN cloud on-ramp](https://docs.fortinet.com/document/fortigate/7.4.2/administration-guide/357448)
