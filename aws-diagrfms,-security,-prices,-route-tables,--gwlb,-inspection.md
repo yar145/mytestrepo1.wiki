@@ -157,6 +157,21 @@ Packets to and from TGW VPCs, as well as on-premises, will be hairpinned off the
 https://docs.aviatrix.com/documentation/latest/firewall-and-security/_images/fortigate-policy-vpc.png
 
 
+## AWS diagrams, architecture, security
 
+[List of open source tools for AWS security: defensive, offensive, auditing, DFIR, etc.  Topics](https://github.com/toniblyx/my-arsenal-of-aws-security-tools)
 
+[AWS Vault](https://github.com/99designs/aws-vault)
+
+[cartography](https://github.com/lyft/cartography)
+
+[ cloudmapper](https://duo-labs.github.io/detail.html?cloudmapper)
+
+[former2](https://former2.com/)
+
+[holori](https://app.holori.com/dashboard/projects)
+
+[CloudCraft: Create smart AWS and Azure diagrams](https://www.cloudcraft.co/)
+
+[HAVA: AUTOMATED CLOUD DIAGRAMS](https://www.hava.io/)
 
