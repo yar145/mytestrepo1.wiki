@@ -66,3 +66,7 @@ make
 
 [Проксируем OpenVPN через Shadowsocks или чиним OpenVPN во время блокировок](https://habr.com/ru/articles/760066/)
 
+[Делаем OpenVPN работающим, когда его хотят сделать неработающим](https://cdnnow.ru/blog/openvpn/)
+
+
+
