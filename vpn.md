@@ -70,6 +70,8 @@ make
 
 [Делаем OpenVPN работающим, когда его хотят сделать неработающим](https://cdnnow.ru/blog/openvpn/)
 
+[FAQ по Shadowsocks/XRay/XTLS/Reality/Nekobox/etc. для обхода блокировок](https://habr.com/ru/articles/770400/)
+
 ## ShadowSocks
 
 Ubuntu
