@@ -74,8 +74,71 @@ make
 
 ## ShadowSocks
 
-Ubuntu
+[https://habr.com/ru/articles/770400/](https://wiki.dieg.info/shadowsocks)
+
+[How to Install shadowsocks on Ubuntu](https://supporthost.in/how-to-install-shadowsocks-on-ubuntu/)
+
+
+# Ubuntu server
+
 apt install shadowsocks-libev shadowsocks-v2ray-plugin
+
+cat    /etc/shadowsocks-libev/config.json
+{
+    "server":["172.31.5.237:8388"],
+    "mode":"tcp_and_udp",
+    "server_port":8388,
+    "local_port":1080,
+    "password":"password",
+    "timeout":86400,
+    "method":"aes-256-gcm"
+}
+
+
+/usr/bin/ss-server -c  /etc/shadowsocks-libev/config.json   --plugin ss-v2ray-plugin --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388" -v
+
+or put --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388" at /etc/default/shadowsocks-libev 
+DAEMON_ARGS="--plugin ss-v2ray-plugin --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388"
+
+# Defaults for shadowsocks initscript
+# sourced by /etc/init.d/shadowsocks-libev
+# installed at /etc/default/shadowsocks-libev by the maintainer scripts
+
+#
+# This is a POSIX shell fragment
+#
+# Note: `START', `GROUP' and `MAXFD' options are not recognized by systemd.
+# Please change those settings in the corresponding systemd unit file.
+
+# Configuration file
+CONFFILE="/etc/shadowsocks-libev/config.json"
+
+# Extra command line arguments
+DAEMON_ARGS="--plugin ss-v2ray-plugin --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388"
+
+# User and group to run the server as
+USER=nobody
+GROUP=nogroup
+
+# Number of maximum file descriptors
+MAXFD=32768
+
+ systemctl restart  shadowsocks-libev.service
+
+# Ubuntu client
+
+shadowsocks2-linux.tgz get from https://github.com/shadowsocks/go-shadowsocks2/releases :
+    https://github.com/shadowsocks/go-shadowsocks2/releases/download/v0.1.5/shadowsocks2-linux.tgz
+v2ray-plugin get from https://github.com/shadowsocks/v2ray-plugin/releases :
+    https://github.com/shadowsocks/v2ray-plugin/releases/download/v1.3.2/v2ray-plugin-linux-amd64-v1.3.2.tar.gz
+
+unzip\untar in the same dir.
+./shadowsocks2-linux -c "ss://aes-256-gcm:password@server_name:8388" -verbose -socks :1080 -u -plugin v2ray -plugin-opts "mode=websocket;host=172.31.5.237:8388"
+v2ray in same dir as shadowsocks2-linux
+
+
+
+
 
 
 [How to Install shadowsocks on Ubuntu](https://supporthost.in/how-to-install-shadowsocks-on-ubuntu/)
