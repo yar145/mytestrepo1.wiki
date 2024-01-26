@@ -100,28 +100,28 @@ cat    /etc/shadowsocks-libev/config.json
 or put --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388" at /etc/default/shadowsocks-libev 
 DAEMON_ARGS="--plugin ss-v2ray-plugin --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388"
 
-# Defaults for shadowsocks initscript
-# sourced by /etc/init.d/shadowsocks-libev
-# installed at /etc/default/shadowsocks-libev by the maintainer scripts
+`#Defaults for shadowsocks initscript`
+`# sourced by /etc/init.d/shadowsocks-libev`
+`# installed at /etc/default/shadowsocks-libev by the maintainer scripts`
 
-#
-# This is a POSIX shell fragment
-#
-# Note: `START', `GROUP' and `MAXFD' options are not recognized by systemd.
-# Please change those settings in the corresponding systemd unit file.
+`#`
+`# This is a POSIX shell fragment`
+`#`
+`# Note: `START', `GROUP' and `MAXFD' options are not recognized by systemd.`
+`# Please change those settings in the corresponding systemd unit file.`
 
-# Configuration file
-CONFFILE="/etc/shadowsocks-libev/config.json"
+`# Configuration file`
+`CONFFILE="/etc/shadowsocks-libev/config.json"`
 
-# Extra command line arguments
-DAEMON_ARGS="--plugin ss-v2ray-plugin --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388"
+`# Extra command line arguments`
+`DAEMON_ARGS="--plugin ss-v2ray-plugin --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388"`
 
-# User and group to run the server as
-USER=nobody
-GROUP=nogroup
+`# User and group to run the server as`
+`USER=nobody`
+`GROUP=nogroup`
 
-# Number of maximum file descriptors
-MAXFD=32768
+`# Number of maximum file descriptors`
+`MAXFD=32768`
 
  systemctl restart  shadowsocks-libev.service
 
