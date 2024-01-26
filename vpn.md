@@ -84,15 +84,15 @@ make
 apt install shadowsocks-libev shadowsocks-v2ray-plugin
 
 cat    /etc/shadowsocks-libev/config.json
-{
-    "server":["172.31.5.237:8388"],
-    "mode":"tcp_and_udp",
-    "server_port":8388,
-    "local_port":1080,
-    "password":"password",
-    "timeout":86400,
-    "method":"aes-256-gcm"
-}
+`{`
+    `"server":["172.31.5.237:8388"],`
+    `"mode":"tcp_and_udp",`
+    `"server_port":8388,`
+    `"local_port":1080,`
+    `"password":"password",`
+    `"timeout":86400,`
+    `"method":"aes-256-gcm"`
+`}`
 
 
 /usr/bin/ss-server -c  /etc/shadowsocks-libev/config.json   --plugin ss-v2ray-plugin --plugin-opts "server;mode=websocket;localAddr=127.0.0.1;localPort=8388" -v
@@ -128,12 +128,19 @@ DAEMON_ARGS="--plugin ss-v2ray-plugin --plugin-opts "server;mode=websocket;local
 # Ubuntu client
 
 shadowsocks2-linux.tgz get from https://github.com/shadowsocks/go-shadowsocks2/releases :
+
     https://github.com/shadowsocks/go-shadowsocks2/releases/download/v0.1.5/shadowsocks2-linux.tgz
+
 v2ray-plugin get from https://github.com/shadowsocks/v2ray-plugin/releases :
+
     https://github.com/shadowsocks/v2ray-plugin/releases/download/v1.3.2/v2ray-plugin-linux-amd64-v1.3.2.tar.gz
 
 unzip\untar in the same dir.
-./shadowsocks2-linux -c "ss://aes-256-gcm:password@server_name:8388" -verbose -socks :1080 -u -plugin v2ray -plugin-opts "mode=websocket;host=172.31.5.237:8388"
+
+./shadowsocks2-linux -c "ss://aes-256-gcm:password@server_name:8388" -verbose -socks :1080 -u -plugin v2ray -plugin-opts 
+
+"mode=websocket;host=172.31.5.237:8388"
+
 v2ray in same dir as shadowsocks2-linux
 
 
