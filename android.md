@@ -1,5 +1,5 @@
 
-**mirroring Android screen**
+## **mirroring Android screen**
 
 [How to mirror your Android screen to your Linux Desktop](https://owlhowto.com/how-to-mirror-your-androids-screen-to-linux/)
 
