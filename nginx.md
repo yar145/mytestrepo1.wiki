@@ -112,6 +112,8 @@ make install
 
 ## Nginx TCP transparent proxy
 
+[Module ngx_stream_realip_module](http://nginx.org/en/docs/stream/ngx_stream_realip_module.html)
+
 [IP Transparency and Direct Server Return with NGINX and NGINX Plus as Transparent Proxy](https://www.nginx.com/blog/ip-transparency-direct-server-return-nginx-plus-transparent-proxy/)
 
 [Nginx TCP transparent proxy](https://dev.to/marknefedov/nginx-tcp-transparent-proxy-4j63)
