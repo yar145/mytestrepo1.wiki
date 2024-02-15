@@ -70,3 +70,15 @@ restorecon -R -v /web; ls -ldZ /web; ls -lZ /web
 [Administering SELinux](https://docs.oracle.com/en/operating-systems/oracle-linux/selinux/selinux-AboutAdministeringSELinuxinOracleLinux.html#ol-selinux-1)
 
 [45. Принудительный контроль доступа - SElinux (RHCSA)](https://www.youtube.com/watch?v=IPeZPbxYO2I)
+
+
+
+##  AppArmor
+[How to disable AppArmor in Ubuntu and Debian](https://www.simplified.guide/ubuntu/remove-apparmor)
+
+sudo apparmor_status 
+
+sudo systemctl stop apparmor
+
+sudo systemctl disable apparmor
+
