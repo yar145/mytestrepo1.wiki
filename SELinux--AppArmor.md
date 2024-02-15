@@ -72,6 +72,8 @@ restorecon -R -v /web; ls -ldZ /web; ls -lZ /web
 [45. Принудительный контроль доступа - SElinux (RHCSA)](https://www.youtube.com/watch?v=IPeZPbxYO2I)
 
 
+[New install with SELinux, syslog-ng having permission issues?](https://www.reddit.com/r/CentOS/comments/jyinqe/new_install_with_selinux_syslogng_having/)
+
 
 ##  AppArmor
 [How to disable AppArmor in Ubuntu and Debian](https://www.simplified.guide/ubuntu/remove-apparmor)
