@@ -132,7 +132,9 @@ In order for this parameter to work, it is usually necessary to run nginx worker
 configure kernel routing table to intercept network traffic from the proxied server.
 
 ip route add local 0.0.0.0/0 dev lo table 100
+
 ip rule add fwmark 1 lookup 100
+
 iptables -t mangle -A PREROUTING -p tcp -s 1.2.3.4 -j MARK --set-xmark 0x1/0xffffffff
  
 
