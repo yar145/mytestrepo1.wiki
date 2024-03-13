@@ -7,3 +7,5 @@
 
 [Установка Minikube](https://kubernetes.io/ru/docs/tasks/tools/install-minikube/)
 
+
+[k8s labs](https://labs.play-with-k8s.com/)
