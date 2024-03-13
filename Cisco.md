@@ -285,4 +285,6 @@ We just recently modified one of our AuthZ profiles to use cisco av-pair = termi
 
 This will have ISE instruct the switch to re-use the last successful method wether it was dot1x or mab for that session.
 
+## CA
 
+[ISE Digital Certificate Administration](https://www.youtube.com/watch?v=EgAnkKjvqgY&ab_channel=CiscoISE-IdentityServicesEngine)
