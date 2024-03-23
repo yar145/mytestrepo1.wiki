@@ -288,3 +288,183 @@ This will have ISE instruct the switch to re-use the last successful method weth
 ## CA
 
 [ISE Digital Certificate Administration](https://www.youtube.com/watch?v=EgAnkKjvqgY&ab_channel=CiscoISE-IdentityServicesEngine)
+
+OCSP
+
+[How to check the certificate revocation status](https://www.namecheap.com/support/knowledgebase/article.aspx/9968/38/how-to-check-the-certificate-revocation-status/) 
+
+URI of the OCSP server can be retrieved from the client’s certificate with the following command: 
+
+openssl x509 -in cert.crt -noout -ocsp_uri
+
+## Prifiling
+
+[ISE Profiling Design Guide](https://ciscocustomer.lookbookhq.com/iseguidedjourney/ise-design-endpoint-attributes)
+
+## ODBS
+
+[Manage Users and External Identity Sources](https://www.cisco.com/c/en/us/td/docs/security/ise/2-2/admin_guide/b_ise_admin_guide_22/b_ise_admin_guide_22_chapter_01101.html#concept_6EB9B4875CBB47D79168E329696E2C65)
+
+
+
+[Simplified Access Policy using ODBC & ISE DB (Custom Attribute) for Large Scale Campus Network](https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine/216841-simplified-access-policy-using-odbc-is.html#anc16)
+
+[Configure ISE 2.2 for integration with MySQL server](https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine-22/210521-Configure-ISE-2-2-for-integration-with-M.html)
+
+[Cisco Identity Services Engine Administrator Guide, Release 3.2](https://www.cisco.com/c/en/us/td/docs/security/ise/3-2/admin_guide/b_ise_admin_3_2.pdf)
+
+ CREATE TABLE `users` (
+`user_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+`username` varchar(50) NOT NULL,
+`password` varchar(50) NOT NULL,
+PRIMARY KEY (`user_id`),
+UNIQUE KEY `username_UNIQUE` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+INSERT INTO users
+(user_id, username, password)
+ VALUES
+ (1, "hp-win11", "");
+
+INSERT INTO users
+(user_id, username, password)
+ VALUES
+ (2, "hp-guest1", "");
+
+
+
+ CREATE TABLE `groups` (
+`group_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+`groupname` varchar(50) NOT NULL,
+PRIMARY KEY (`group_id`),
+ UNIQUE KEY `groupname_UNIQUE` (`groupname`)
+ ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+ INSERT INTO groups
+(group_id, groupname)
+ VALUES
+ (1, "corp_group");
+
+
+CREATE TABLE `user_group` (
+ `user_id` int(10) unsigned NOT NULL,
+ `group_id` int(10) unsigned NOT NULL,
+ PRIMARY KEY (`user_id`,`group_id`),
+ KEY `group_id` (`group_id`),
+ CONSTRAINT `user_group_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
+ ON DELETE CASCADE,
+ CONSTRAINT `user_group_ibfk_2` FOREIGN KEY (`group_id`) REFERENCES `groups`
+ (`group_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8; 
+
+
+INSERT INTO user_group
+ (user_id, group_id)
+ VALUES (1, 1);
+
+INSERT INTO user_group
+ (user_id, group_id)
+ VALUES (2, 2);
+
+attrib:
+
+CREATE TABLE `user_attributes` (
+ `user_id` int(10) unsigned NOT NULL,
+ `attribute_name` varchar(50) NOT NULL,
+ `attribute_value` varchar(50) NOT NULL,
+ PRIMARY KEY (`user_id`),
+ CONSTRAINT `user_attr_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
+ ON DELETE CASCADE
+ ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+INSERT INTO user_attributes
+ (user_id, attribute_name, attribute_value)
+ VALUES (1, "complianed","yes");
+INSERT INTO user_attributes
+ (user_id, attribute_name, attribute_value)
+ VALUES (1, "employee","yes");
+ 
+
+INSERT INTO user_attributes
+ (user_id, attribute_name, attribute_value)
+ VALUES (2, "complianed","yes");
+
+INSERT INTO user_attributes
+ (user_id, attribute_name, attribute_value)
+ VALUES (2, "employee","no");
+
+
+
+
+attrib:
+
+
+
+DELIMITER //
+CREATE DEFINER=`root`@`localhost` PROCEDURE `ISEAttrs`(username varchar(64), OUT result INT)
+begin
+IF EXISTS (select * from users where users.username = username) THEN
+  SET result = 0;
+  select attribute_name , attribute_value from user_attributes
+  inner join users ON   users.user_id = user_attributes.user_id
+where users.username = username;
+
+
+ELSE
+  SET result = 1;
+END IF;
+end //
+
+
+
+
+
+CREATE PROCEDURE [dbo].[ISEAttrsRetrieval]
+ @username varchar(255), @result int output
+AS
+BEGIN
+ if exists (select * from ISE_Users where username = @username)
+ begin
+ set @result = 0
+ select attribute_name , attribute_value from user_attributes where USER_ID in(SELECT USER_ID from ISE_Users where username = @username)
+ end
+ else
+ set @result = 1
+END
+
+
+
+
+
+lookup:
+
+DELIMITER //
+CREATE DEFINER=`root`@`localhost` PROCEDURE `ISEUserLookupReturnsRecordset`(username varchar(64))
+begin
+IF EXISTS (select * from users where users.username = username) THEN
+select 0,11,'This is a very good user, give him all access','no error';
+ELSE
+select 3, 0, 'odbc','ODBC Authen Error';
+END IF;
+end //
+
+
+
+DELIMITER //
+CREATE DEFINER=`root`@`localhost` PROCEDURE `ISEGroups`(username varchar(64), OUT result INT)
+begin
+CASE username
+WHEN '*' THEN
+select distinct groupname from groups;
+ELSE
+select groupname from user_group
+inner join users ON users.user_id = user_group.user_id
+inner join groups ON groups.group_id = user_group.group_id
+where users.username = username;
+END CASE;
+SET result = 0;
+end //
+
+
+
