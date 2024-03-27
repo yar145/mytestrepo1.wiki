@@ -62,5 +62,8 @@ guest Use guest-only credentials
 
 
 
+## Credential Guard
+
+[Considerations and known issues when using Credential Guard](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/considerations-known-issues)
 
 
