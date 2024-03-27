@@ -275,6 +275,8 @@ You should remember that now the device has to be in ‘hosts’ database with u
 
 [Cisco ISE Tips, Tricks, and Lessons Learned](https://www.ise-support.com/2020/05/29/using-teap-for-eap-chaining/)
 
+[Cisco ISE Wired 802.1X with EAP-TEAP (EAP-Chaining)](https://www.packetswitch.co.uk/cisco-ise-wired-802-1x-with-eap-teap-example/)
+
 
 ### windows, certificates
 
