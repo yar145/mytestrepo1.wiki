@@ -269,6 +269,35 @@ You should remember that now the device has to be in ‘hosts’ database with u
 
 [Configuring 802.1x Authentication for Windows Deployment – Part 1 – Building an 802.1x Computer Authentication Script](https://www.asquaredozen.com/2018/07/29/configuring-802-1x-authentication-for-windows-deployment-part-1-building-an-802-1x-computer-authentication-script/)
 
+[Using TEAP for more secure 802.1X authentication](https://www.moderncyber.com/blog/tunnel-extensible-authentication-protocol)
+
+[Cisco ISE Wired 802.1X with EAP-TEAP (EAP-Chaining)](https://www.packetswitch.co.uk/cisco-ise-wired-802-1x-with-eap-teap-example/)
+
+[Cisco ISE Tips, Tricks, and Lessons Learned](https://www.ise-support.com/2020/05/29/using-teap-for-eap-chaining/)
+
+
+### windows, certificates
+
+[Local Machine certificate (certlm.msc) - choosing "Microsoft Software Key Storage Provider" on import](https://serverfault.com/questions/1148606/local-machine-certificate-certlm-msc-choosing-microsoft-software-key-storag)
+
+Certutil -store My
+
+[Шпаргалка по certutil Подробнее: https://www.securitylab.ru/blog/personal/reply-to-all/155909.php?R=1](https://www.securitylab.ru/blog/personal/reply-to-all/155909.php?R=1)
+
+Certutil –viewstore My
+
+Certutil -store My
+
+8. Посмотреть мои сертификаты:
+certutil -store -user my > my.txt
+Экспорт в PFX (PKCS#12):
+certutil -p test -user -exportPFX 0123456788e8cb1a18e cert.pfxВ качестве параметров указывается серийник и пароль (через -p)
+Импорт:
+certutil -p test -user -importpfx cert.pfx
+Подробнее: https://www.securitylab.ru/blog/personal/reply-to-all/155909.php?R=1
+
+[Create and assign SCEP certificate profiles in Intune](https://learn.microsoft.com/en-us/mem/intune/protect/certificates-profile-scep)
+
 ## dot1x port configuration
 
 [dot1x / mab priority and order](https://community.cisco.com/t5/network-access-control/dot1x-mab-priority-and-order/td-p/3515280)
