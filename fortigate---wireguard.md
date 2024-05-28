@@ -157,3 +157,8 @@ end
 [Configuring Cloudpath ES to Support MAC Registration](https://support.alcadis.nl/Support_files/Ruckus/Cloudpath/Best%20Practices%20and%20Deployment%20Guide/Deployment%20Guide%20for%20Cloudpath%20MAC%20Registration.pdf)
 
 [Cloudpath Guest Onboarding Using SmartZone and MAC Authentication](https://community.ruckuswireless.com/t5/RUCKUS-Self-Help/Cloudpath-Guest-Onboarding-Using-SmartZone-and-MAC/m-p/56777)
+
+[Captive portals](https://help.fortinet.com/fauth/5-3/Content/Admin%20Guides/5_3%20Admin%20Guide/400/406_Captive_portal.htm)
+
+[Captive Portal Security](https://docs.fortinet.com/document/fortiap/7.4.2/fortiwifi-and-fortiap-configuration-guide/292926/captive-portal-security)
+[Technical Tip: How to configure FortiGate Guest Wi-Fi Network using HPE Aruba ClearPass as external captive portal on Bridge mode SSID](https://community.fortinet.com/t5/FortiGate/Technical-Tip-How-to-configure-FortiGate-Guest-Wi-Fi-Network/ta-p/296760)
