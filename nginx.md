@@ -139,5 +139,7 @@ iptables -t mangle -A PREROUTING -p tcp -s 1.2.3.4 -j MARK --set-xmark 0x1/0xfff
  
 
 
-
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+https://gist.github.com/soheilhy/8b94347ff8336d971ad0
+setsebool -P httpd_can_network_connect 1
 
