@@ -162,3 +162,22 @@ end
 
 [Captive Portal Security](https://docs.fortinet.com/document/fortiap/7.4.2/fortiwifi-and-fortiap-configuration-guide/292926/captive-portal-security)
 [Technical Tip: How to configure FortiGate Guest Wi-Fi Network using HPE Aruba ClearPass as external captive portal on Bridge mode SSID](https://community.fortinet.com/t5/FortiGate/Technical-Tip-How-to-configure-FortiGate-Guest-Wi-Fi-Network/ta-p/296760)
+
+[How to enable mac address bypass on FortiGate interfaces](https://community.fortinet.com/t5/FortiGate/Technical-Tip-How-to-enable-mac-address-bypass-on-FortiGate/ta-p/222371)
+
+>show system interface
+
+config system interface
+ edit "wqtn.23.FG-gues"
+        set vdom "root"
+        set description "Quarantine VLAN"
+        set security-mode captive-portal
+        set device-identification enable
+        set snmp-index 24
+        set color 6
+        set interface "FG-guest"
+        set vlanid 4093
+    next 
+config system interface
+ edit "wqtn.23.FG-gues"
+set  security-mac-auth-bypass enable
