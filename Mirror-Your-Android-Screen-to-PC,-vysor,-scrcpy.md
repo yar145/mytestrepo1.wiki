@@ -1,4 +1,6 @@
 
+[Scrcpy – Display and Control Your Android Device via Linux Desktop](https://www.tecmint.com/scrcpy-connect-android-linux/#:~:text=Scrcpy%20(pronounced%20%E2%80%9Cscreen%20copy%E2%80%9C,(over%20TCP%2FIP).)
+
 [How to Show Any Phone Screen on a Windows Computer](https://www.lifewire.com/show-phone-screen-on-windows-4164406)
 
 [scrcpy](https://github.com/Genymobile/scrcpy)
