@@ -72,3 +72,5 @@ You can also use RCLONE_CONFIG_tsp_shared_dest_TEAM_DRIVE=XXX if you prefer.
 
 export RCLONE_CONFIG_tsp_shared_dest_IMPERSONATE=admin.user@domain.com
 
+[Preparation for Google Workspace by enabling domain-wide delegation using OAuth servic](https://docs.mithi.com/home/preparation-for-googleworkspace-by-enabling-domain-wide-delegation-using-oauth-service)
+
