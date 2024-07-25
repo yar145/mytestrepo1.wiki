@@ -143,3 +143,41 @@ iptables -t mangle -A PREROUTING -p tcp -s 1.2.3.4 -j MARK --set-xmark 0x1/0xfff
 https://gist.github.com/soheilhy/8b94347ff8336d971ad0
 setsebool -P httpd_can_network_connect 1
 
+
+## tcp keepalive
+[Using TCP keepalive under Linux](https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/usingkeepalive.html)
+
+The first two parameters are expressed in seconds, and the last is the pure number. This means that the keepalive routines wait for two hours (7200 secs) before sending the first keepalive probe, and then resend it every 75 seconds. If no ACK response is received for nine consecutive times, the connection is marked as broken.
+
+ cat /proc/sys/net/ipv4/tcp_keepalive_time
+  7200
+  # cat /proc/sys/net/ipv4/tcp_keepalive_intvl
+  75
+  # cat /proc/sys/net/ipv4/tcp_keepalive_probes
+sysctl -w \
+  > net.ipv4.tcp_keepalive_time=600 \
+  > net.ipv4.tcp_keepalive_intvl=60 \
+  > net.ipv4.tcp_keepalive_probes=20
+
+[Configuring nginx reverse proxy to send TCP keep alive packets to server](https://serverfault.com/questions/778605/configuring-nginx-reverse-proxy-to-send-tcp-keep-alive-packets-to-server)
+
+[Module ngx_http_proxy_module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_socket_keepalive)
+
+Syntax:	proxy_socket_keepalive on | off;
+Default:	
+proxy_socket_keepalive off;
+Context:	http, server, location
+Configures the “TCP keepalive” behavior for outgoing connections to a proxied server. By default, the operating system’s settings are in effect for the socket. If the directive is set to the value “on”, the SO_KEEPALIVE socket option is turned on for the socket.
+
+[Module ngx_stream_proxy_module](https://nginx.org/en/docs/stream/ngx_stream_proxy_module.html#proxy_socket_keepalive)
+
+Syntax:	proxy_socket_keepalive on | off;
+Default:	
+proxy_socket_keepalive off;
+Context:	stream, server
+Configures the “TCP keepalive” behavior for outgoing connections to a proxied server. By default, the operating system’s settings are in effect for the socket. If the directive is set to the value “on”, the SO_KEEPALIVE socket option is turned on for the socket.
+
+Syntax:	proxy_timeout timeout;
+Default:	
+proxy_timeout 10m;
+Context:	Sets the timeout between two successive read or write operations on client or proxied server connections. If no data is transmitted within this time, the connection is closed.stream, server
