@@ -273,6 +273,8 @@ iptables -L -t nat -nv
 
  sudo setsebool -P openvpn_run_unconfined=1 
 
+[openvpn_selinux](https://www.linuxcampus.net/documentation/selinux-policy/openvpn.html#:~:text=If%20you%20want%20to%20allow,Disabled%20by%20default.&text=If%20you%20want%20to%20dontaudit,turn%20on%20the%20daemons_dontaudit_scheduling%20boolean.)
+
 # iptables
 [OpenVPN: Настройка на собственном сервере. Часть 3 — iptables](https://russianpenguin.ru/2016/01/27/openvpn-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%BD%D0%B0-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%BC-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B5-%D1%87%D0%B0-4/)
 
