@@ -38,3 +38,8 @@
 PeopleForce
 
 [PeopleForce : SSO](https://help.peopleforce.io/ru/article/vidy-vhoda-v-sistemu-sso-dood4d/?bust=1656324572716)
+
+
+## KEYCLOACK
+
+[Okta vs Keycloak: Comparison and easy Okta to Keycloak migration guide](https://pretius.com/blog/okta-vs-keycloak-comparison/?utm_campaign=everyday-social&utm_source=linkedin&utm_medium=pretius-profile&utm_content=)
