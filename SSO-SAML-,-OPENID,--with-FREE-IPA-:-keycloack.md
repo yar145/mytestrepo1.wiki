@@ -47,3 +47,7 @@ PeopleForce
 [Keycloak — больно не будет](https://habr.com/ru/companies/nixys/articles/752994/)
 
 [Keycloak on AWS](https://aws-samples.github.io/keycloak-on-aws/en/implementation-guide/deployment/)
+
+[Integrating Keycloak as my Identity Provider for IAM Identity Centre: Part one, deploying Keycloak on AWS](https://dev.to/aws/integrating-keycloak-as-my-identity-provider-for-iam-identity-centre-part-one-deploying-keycloak-on-aws-2ol1)
+
+[Integrating Keycloak as my Identity Provider for IAM Identity Centre: Part two, configuring Keycloak as my Identity provider](https://blog.beachgeek.co.uk/keycloak-on-aws-part-two/)
