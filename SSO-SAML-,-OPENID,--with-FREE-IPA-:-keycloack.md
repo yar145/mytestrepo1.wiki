@@ -45,3 +45,5 @@ PeopleForce
 [Okta vs Keycloak: Comparison and easy Okta to Keycloak migration guide](https://pretius.com/blog/okta-vs-keycloak-comparison/?utm_campaign=everyday-social&utm_source=linkedin&utm_medium=pretius-profile&utm_content=)
 
 [Keycloak — больно не будет](https://habr.com/ru/companies/nixys/articles/752994/)
+
+[Keycloak on AWS](https://aws-samples.github.io/keycloak-on-aws/en/implementation-guide/deployment/)
