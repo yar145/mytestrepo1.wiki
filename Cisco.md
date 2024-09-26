@@ -498,4 +498,9 @@ SET result = 0;
 end //
 
 
+ACI
+[Cisco ACI Virtualization Guide, Release 6.0(x)](https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/virtualization/cisco-aci-virtualization-guide-60x/ACI-Virtualization-Guide-60x-aci-with-vmware-vds.html#:~:text=The%20following%20modes%20of%20Cisco,in%20the%20Cisco%20ACI%20fabric.)
+
+![](https://www.cisco.com/content/dam/en/us/td/i/300001-400000/340001-350000/349001-350000/349378.eps/jcr:content/renditions/349378.jpg)
+
 
