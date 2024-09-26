@@ -498,9 +498,24 @@ SET result = 0;
 end //
 
 
-ACI
+**ACI**
+
+Configuring Virtual Machine Networking Policies
+Cisco Application Policy Infrastructure Controller (APIC) integrates with third-party VM managers (VMMs)—such as VMware vCenter—to extend the benefits of Cisco Application Centric Infrastructure (ACI) to the virtualized infrastructure. Cisco APIC enables the administrator to use Cisco ACI policies inside the VMM system.
+
+The following modes of Cisco ACI and VMware VMM integration are supported:
+
+VMware VDS: When integrated with Cisco ACI, the VMware vSphere Distributed Switch (VDS) enables you to configure VM networking in the Cisco ACI fabric.
+
 [Cisco ACI Virtualization Guide, Release 6.0(x)](https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/virtualization/cisco-aci-virtualization-guide-60x/ACI-Virtualization-Guide-60x-aci-with-vmware-vds.html#:~:text=The%20following%20modes%20of%20Cisco,in%20the%20Cisco%20ACI%20fabric.)
 
 ![](https://www.cisco.com/content/dam/en/us/td/i/300001-400000/340001-350000/349001-350000/349378.eps/jcr:content/renditions/349378.jpg)
 
+
+[Microsegmentation with Cisco ACI](https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/virtualization/cisco-aci-virtualization-guide-60x/ACI-Virtualization-Guide-60x-microsegmentation.html)
+
+Packet Forwarding for VMware VDS
+When you enable Microsegmentation with Cisco ACI, Cisco APIC allocates a pair of VLANs (PVLANs) and configures a PVLAN portgroup on VMware vCenter. Doing so forces traffic to go to the leaf switch even if two VMs in the same portgroup try to talk to each other.
+
+You must configure a PVLAN on blade switches of ESXi servers are not directly connected to leaf switches.
 
