@@ -270,3 +270,40 @@ Red Hat 9
 [RedHat 9 Chapter 2. Installing an IdM server: With integrated DNS, with an integrated CA as the root CA](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/installing_identity_management/installing-an-ipa-server-with-integrated-dns_installing-identity-management)
 
 [Red Hat 8Installing Identity Management (Red Hat 8)](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/installing_identity_management/index)
+
+
+Troubleshuting
+
+[Upgrade to FreeIPA 4.9.12 on RHEL 8.9 caused web UI login and ipa command to stop working](https://lists.fedorahosted.org/archives/list/freeipa-users@lists.fedorahosted.org/thread/YIZGY45MPYTPJ6FQXLU6XNS7OBRI6GQU/)
+
+FreeIPA generates SIDs by default since FreeIPA 4.9.8. It is configured
+to do so on new installations even when integration with AD is not
+considered, due to tightened requirements to process constrained
+delegation in Kerberos.
+You'd need to enable SID generation first, then run those tasks. Without
+sidgen plugins enabled, one cannot initiate SID generation.
+You
+can operate IPA API on IPA master as root with
+
+# ipa -e in_server=True ...
+
+This would use LDAPI connection as root and would map you into a
+'cn=Directory Manager' in LDAP. Not all calls would work (some check
+presence of Kerberos tickets) but at least 'idrange-find' should work.
+
+make sure to pass '--netbios-name NAME' option too. There is
+currently a bug that the tool does not derive NetBIOS name for the
+domain properly.
+
+E.g.
+
+# /usr/libexec/ipa/oddjob/org.freeipa.server.config-enable-sid \
+     --netbios-name EXAMPLE \
+     --add-sids
+
+Where NetBIOS name (EXAMPLE) is typically a first part of your realm
+name (EXAMPLE.COM -> EXAMPLE). DO NOT USE full realm/domain name here,
+it is known to cause a lot of issues later when a trust would be
+established (be it with AD or, in future, with another IPA deployment),
+to the point of not being able to upgrade.
+
