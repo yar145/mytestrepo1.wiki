@@ -8,3 +8,5 @@
 https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2024/pdf/BRKDCN-2937.pdf
 
 [Module 3 - Episode 4: ACI Integration and Migration from Legacy Networks and Brownfield Environments](https://www.youtube.com/watch?v=i4dq7ibsxgM&ab_channel=CiscoDataCenterandCloudMadeEasy)
+
+[Migrating Existing Networks to Cisco ACI](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/sw/migration_guides/migrating_existing_networks_to_aci.html)
