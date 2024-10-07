@@ -90,4 +90,9 @@ netsh wlan add profile filename="C:\Profiles\ProfileName.xml" | Adds a Wi-Fi pro
 netsh wlan delete profile name="ProfileName" | Deletes a Wi-Fi profile.
 
 
+## vsz-d tunnnel diagnostic
+
+from the AP CLI:
+
+rkscli: get tunnelmgr
 
