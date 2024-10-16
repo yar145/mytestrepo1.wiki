@@ -61,3 +61,14 @@ methods:
 [10.7. Round Robin Load Distribution](https://docstore.mik.ua/orelly/networking_2ndEd/dns/ch10_07.htm)
 
 options { rrset-order { type A name "*.movie.edu" order cyclic; }; };
+
+
+## dnsmasq
+[Using dnsmasq & nftables together to create DNS block lists](https://www.monotux.tech/posts/2024/08/dnsmasq-netfilter/)
+
+dnsmasq – it can add resolved IP addresses to nftsets
+
+## Energized System
+
+[This Energized System is designed for Unix-like systems, gets a list of domains that serve ads, tracking scripts and malware from multiple reputable sources and creates protection packs that prevents your system from connecting to them.](https://github.com/EnergizedProtection/block)
+
