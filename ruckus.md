@@ -96,3 +96,11 @@ from the AP CLI:
 
 rkscli: get tunnelmgr
 
+## UPGRADE
+
+[ How-To Hub: Virtual SmartZone](https://support.ruckuswireless.com/hth-vsz#vsz-data-plane-install)
+
+[Upgrading a Virtual SmartZone (vSZ) Cluster](https://www.youtube.com/watch?v=KsqECtJ1pIA&ab_channel=RUCKUSEducationServices)
+
+
+
