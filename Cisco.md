@@ -277,6 +277,7 @@ You should remember that now the device has to be in ‘hosts’ database with u
 
 [Cisco ISE Wired 802.1X with EAP-TEAP (EAP-Chaining)](https://www.packetswitch.co.uk/cisco-ise-wired-802-1x-with-eap-teap-example/)
 
+[What’s new in ISE 3.4](https://www.moderncyber.com/blog/whats-new-in-ise-3.4)
 
 ## ISE monitoring
 
