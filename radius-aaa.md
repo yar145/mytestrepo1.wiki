@@ -152,3 +152,9 @@ Active Directory
 systemctl start rublon
 
 systemctl start openvpn-server@server.service
+
+## radius healthcheck, monitoring
+
+[How to test RADIUS using RADCLIENT on Linux/WSL.](https://support.secureauth.com/hc/en-us/articles/21005845034772-How-to-test-RADIUS-using-RADCLIENT-on-Linux-WSL)
+echo "User-Name = <username>,User-Password = <password>" | radclient -x -s <RADIUS_SERVER:PORT> auth <shared_secret>
+
