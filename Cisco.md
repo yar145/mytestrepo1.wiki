@@ -278,6 +278,13 @@ You should remember that now the device has to be in ‘hosts’ database with u
 [Cisco ISE Wired 802.1X with EAP-TEAP (EAP-Chaining)](https://www.packetswitch.co.uk/cisco-ise-wired-802-1x-with-eap-teap-example/)
 
 
+## ISE monitoring
+
+[zabbix_cisco_ise](https://github.com/stitrace/zabbix_cisco_ise)
+
+
+
+
 ### windows, certificates
 
 [Local Machine certificate (certlm.msc) - choosing "Microsoft Software Key Storage Provider" on import](https://serverfault.com/questions/1148606/local-machine-certificate-certlm-msc-choosing-microsoft-software-key-storag)
