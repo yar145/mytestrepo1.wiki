@@ -181,3 +181,33 @@ Syntax:	proxy_timeout timeout;
 Default:	
 proxy_timeout 10m;
 Context:	Sets the timeout between two successive read or write operations on client or proxied server connections. If no data is transmitted within this time, the connection is closed.stream, server
+
+## Load Balance UDP Traffic
+
+[Load Balancing DNS Traffic with NGINX and NGINX Plus](https://www.f5.com/company/blog/nginx/load-balancing-dns-traffic-nginx-plus)
+stream {    upstream dns_servers {
+        zone dns_mem 64k;
+        server 192.168.136.130:53 fail_timeout=60s;
+        server 192.168.136.131:53 fail_timeout=60s;
+    }
+
+    match dns_lookup {
+        send x00x01x00x00x00x01x00x00x00x00x00x00x06x68x65x61 ...;
+        expect ~* "healthy.svcs.example.com.";
+    }
+
+    server {
+        listen 53  udp;
+        listen 53; #tcp
+        health_check match=dns_lookup interval=20 fails=2 passes=2 udp;
+        health_check                  interval=20 fails=1 passes=2 port=53; #tcp
+        proxy_pass      dns_servers;
+        error_log       /var/log/nginx/dns.log debug;
+        proxy_responses 1;
+        proxy_timeout   1s;
+
+    }
+}
+
+
+
