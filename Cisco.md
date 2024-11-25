@@ -519,3 +519,43 @@ When you enable Microsegmentation with Cisco ACI, Cisco APIC allocates a pair of
 
 You must configure a PVLAN on blade switches of ESXi servers are not directly connected to leaf switches.
 
+
+## IP SLA, EMM
+
+[EEM Script for shutdown interface for Packet Drop](https://community.cisco.com/t5/routing/eem-script-for-shutdown-interface-for-packet-drop/td-p/4011232)
+
+ip sla 1
+ icmp-echo 192.168.1.1 source-interface Vlan1
+  tag KL10gState
+  threshold 50
+  timeout 800
+  frequency 1
+ip sla schedule 1 life forever start-time now
+
+[Tracking with ip sla and shut an interface.](https://community.cisco.com/t5/routing/tracking-with-ip-sla-and-shut-an-interface/td-p/1881878)
+
+[IP SLA + Embedded Event Manager](https://habr.com/ru/articles/72447/)
+
+[EEM applet to match specific syslog pattern](https://community.cisco.com/t5/network-management/eem-applet-to-match-specific-syslog-pattern/td-p/4314927)
+
+event syslog pattern " %RTT-3-IPSLATHRESHOLD,*"
+action 1.0 regexp "IP SLAs ([0-9\/]+)" "$_syslog_msg" match variable
+action 2.0 puts "variable = $variable"
+
+example:
+
+event manager applet kyiv-lv-10g-sla1-UP
+ event syslog pattern "ip sla 1 reachability Down -> Up"
+ action 1 cli command "enable"
+ action 2 cli command "conf t"
+ action 3 cli command "int gi2/0/11"
+ action 4 cli command "sh"
+ action 5 cli command "end"
+event manager applet kyiv-lv-10g-sla1-DOWN
+ event syslog pattern "ip sla 1 reachability Up -> Down"
+ action 1 cli command "enable"
+ action 2 cli command "conf t"
+ action 3 cli command "int gi2/0/11"
+ action 4 cli command "no sh"
+ action 5 cli command "end"
+
