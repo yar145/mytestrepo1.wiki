@@ -54,12 +54,24 @@ PeopleForce
 
 [Integrating Keycloak as my Identity Provider for IAM Identity Centre: Part two, configuring Keycloak as my Identity provider](https://blog.beachgeek.co.uk/keycloak-on-aws-part-two/)
 
+# Proxy, Nginx
+[How to apply Authentication to any Web Service in 15 Minutes using Keycloak and Keycloak Proxy](https://medium.com/docker-hacks/how-to-apply-authentication-to-any-web-service-in-15-minutes-using-keycloak-and-keycloak-proxy-e4dd88bc1cd5)
 
+[Keycloak-proxy is a proxy service](https://github.com/pjeby/keycloak-proxy)
+
+[Nginx и Keycloak: Идеальное сочетание для обеспечения безопасности приложений](https://habr.com/ru/articles/779276/)
+
+# Keycloak restrict auth
+[keycloak-restrict-client-auth](https://github.com/sventorben/keycloak-restrict-client-auth)
+
+# JIRA
 [JIRA with Keycloak , JIT](https://wiki.resolution.de/doc/saml-sso/latest/all/setup-guides-for-saml-sso/keycloak/keycloak-with-just-in-time-provisioning)
 
 Oracle OCI JIT
 [Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains](Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains)
 
+
+# Zabbix
 [Zabbix User Provisioning JIT](https://www.initmax.cz/wp-content/uploads/2023/09/zabbix-user-provisioning-jit-7.0.pdf)
 
 [SAML-авторизация в Zabbix через Keycloak](https://itdraft.ru/2023/04/05/saml-avtorizacija-v-zabbix-cherez-keycloak/)
@@ -74,3 +86,16 @@ Oracle OCI JIT
 
 [SAML SSO for GitLab Self-Managed](https://docs.gitlab.com/ee/integration/saml.html#assertions)
 
+# Slack
+[Setting up Slack SAML SSO with Keycloak](https://davidops.com/posts/setting-up-slack-saml-sso-with-keycloak/)
+
+OpenVPN
+[OpenVPN + SSO via OAUTH2](https://medium.com/@jkroepke/openvpn-sso-via-oauth2-ab2583ee8477)
+
+[ openvpn-auth-oauth2](https://github.com/jkroepke/openvpn-auth-oauth2/wiki/OpenVPN)
+
+[OpenVPN-related Web protocols](https://github.com/OpenVPN/openvpn3/blob/master/doc/webauth.md)
+
+[SSO web authentication process](https://forums.openvpn.net/viewtopic.php?t=34169)
+
+[How OIDC SSO Authentication works with OpenVPN Community Server](https://medium.com/@jkroepke/how-oidc-sso-authentication-works-with-openvpn-community-server-802bc00c2f92)
