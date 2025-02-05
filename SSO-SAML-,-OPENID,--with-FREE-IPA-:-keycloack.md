@@ -104,6 +104,15 @@ OpenVPN
 
 [How OIDC SSO Authentication works with OpenVPN Community Server](https://medium.com/@jkroepke/how-oidc-sso-authentication-works-with-openvpn-community-server-802bc00c2f92)
 
+#wiki
+[Настройка oAuth авторизации через Keycloak+FreeIPA в DokuWiki](https://itdraft.ru/2023/03/01/nastrojka-oauth-avtorizacii-cherez-keycloak-freeipa-v-dokuwiki/)
+
+#Google Workspace
+
+[SSO: Configure Google Workspace connection via SAML](SSO: Configure Google Workspace connection via SAML)
+
+[Setting up SSO](Setting up SSO)
+
 ### SCIM
 
 [keycloak-scim](https://github.com/p2-inc/keycloak-scim?tab=readme-ov-file#keycloak-scim)
