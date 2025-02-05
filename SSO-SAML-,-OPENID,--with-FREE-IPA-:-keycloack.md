@@ -51,3 +51,11 @@ PeopleForce
 [Integrating Keycloak as my Identity Provider for IAM Identity Centre: Part one, deploying Keycloak on AWS](https://dev.to/aws/integrating-keycloak-as-my-identity-provider-for-iam-identity-centre-part-one-deploying-keycloak-on-aws-2ol1)
 
 [Integrating Keycloak as my Identity Provider for IAM Identity Centre: Part two, configuring Keycloak as my Identity provider](https://blog.beachgeek.co.uk/keycloak-on-aws-part-two/)
+
+
+[JIRA with Keycloak , JIT](https://wiki.resolution.de/doc/saml-sso/latest/all/setup-guides-for-saml-sso/keycloak/keycloak-with-just-in-time-provisioning)
+
+Oracle OCI JIT
+[Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains](Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains)
+
+[Zabbix User Provisioning JIT](https://www.initmax.cz/wp-content/uploads/2023/09/zabbix-user-provisioning-jit-7.0.pdf)
