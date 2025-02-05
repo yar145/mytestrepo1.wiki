@@ -72,10 +72,14 @@ Oracle OCI JIT
 
 
 # Zabbix
+
+[SAML](https://www.zabbix.com/documentation/current/en/manual/web_interface/frontend_sections/users/authentication/saml)
+
 [Zabbix User Provisioning JIT](https://www.initmax.cz/wp-content/uploads/2023/09/zabbix-user-provisioning-jit-7.0.pdf)
 
 [SAML-авторизация в Zabbix через Keycloak](https://itdraft.ru/2023/04/05/saml-avtorizacija-v-zabbix-cherez-keycloak/)
 
+[Just in time users provisioning](https://assets.zabbix.com/files/events/2022/meetup_20221129/meetup_20221129_MeetUp-6.4_features.pdf)
 
 # GitLab
 [Gitlab SAML to Keycloak Setup](https://www.puppeteers.net/blog/gitlab-saml-with-keycloak/)
@@ -99,3 +103,7 @@ OpenVPN
 [SSO web authentication process](https://forums.openvpn.net/viewtopic.php?t=34169)
 
 [How OIDC SSO Authentication works with OpenVPN Community Server](https://medium.com/@jkroepke/how-oidc-sso-authentication-works-with-openvpn-community-server-802bc00c2f92)
+
+### SCIM
+
+[keycloak-scim](https://github.com/p2-inc/keycloak-scim?tab=readme-ov-file#keycloak-scim)
