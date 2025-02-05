@@ -42,6 +42,8 @@ PeopleForce
 
 ## KEYCLOACK
 
+[Keycloak 22.0.5 on ubuntu with Postgresql](https://dev.to/yaznzamel/keycloak-2205-on-ubuntu-with-postgresql-4h0n)
+
 [Okta vs Keycloak: Comparison and easy Okta to Keycloak migration guide](https://pretius.com/blog/okta-vs-keycloak-comparison/?utm_campaign=everyday-social&utm_source=linkedin&utm_medium=pretius-profile&utm_content=)
 
 [Keycloak — больно не будет](https://habr.com/ru/companies/nixys/articles/752994/)
@@ -59,3 +61,16 @@ Oracle OCI JIT
 [Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains](Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains)
 
 [Zabbix User Provisioning JIT](https://www.initmax.cz/wp-content/uploads/2023/09/zabbix-user-provisioning-jit-7.0.pdf)
+
+[SAML-авторизация в Zabbix через Keycloak](https://itdraft.ru/2023/04/05/saml-avtorizacija-v-zabbix-cherez-keycloak/)
+
+
+# GitLab
+[Gitlab SAML to Keycloak Setup](https://www.puppeteers.net/blog/gitlab-saml-with-keycloak/)
+
+[Gitlab SSO using Keycloak as SAML 2.0 IdP](https://medium.com/@panda1100/gitlab-sso-using-keycloak-as-saml-2-0-idp-86b75abadaab)
+
+[Gitlab SSO implementation using Keycloak](https://github.com/ChathuminaVimukthi/Gitlab-SSO-implementation-using-Keycloak)
+
+[SAML SSO for GitLab Self-Managed](https://docs.gitlab.com/ee/integration/saml.html#assertions)
+
