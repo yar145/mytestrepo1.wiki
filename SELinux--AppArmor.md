@@ -84,3 +84,60 @@ sudo systemctl stop apparmor
 
 sudo systemctl disable apparmor
 
+[How to Enable or Disable AppArmor on Ubuntu 24.04, 22.04, or 20.04](How to Enable or Disable AppArmor on Ubuntu 24.04, 22.04, or 20.04)
+
+Check AppArmor Profiles Loaded
+
+ apparmor_status
+
+Alternative Status Check: Using aa-status
+
+aa-status
+
+Backing Up AppArmor Profiles
+
+cp -R /etc/apparmor.d /etc/apparmor.d.bak
+
+Disabling a Specific AppArmor Profile
+
+aa-disable /etc/apparmor.d/<profile-name>
+
+Viewing Disabled AppArmor Profiles
+
+ls /etc/apparmor.d/disable
+
+[How do I block Internet for an app using an apparmor custom profile?](How do I block Internet for an app using an apparmor custom profile?)
+
+apt-get install apparmor-utils
+
+create your profile using generate profile tool:
+
+aa-genprof /opt/sublime_text/sublime_text  
+
+apparmor_parser -r /etc/apparmor.d/opt.sublime_text.sublime_text 
+
+/opt/sublime_text/sublime_text {
+
+        deny network inet,
+        deny network inet6,
+        deny network raw,  #include <abstractions/base>
+
+        /opt/sublime_text/sublime_text mr,
+        /opt/sublime-text/ rw,
+        /home/shady/.config/sublime-text-3/ rw,
+}
+
+[Selectively block internet access via Apparmor](https://forums.debian.net/viewtopic.php?t=142644)
+
+[Безопасный Linux вместе с AppArmor](https://habr.com/ru/companies/ruvds/articles/532988/)
+
+[How To Create an AppArmor Profile for Nginx on Ubuntu 14.04](How To Create an AppArmor Profile for Nginx on Ubuntu 14.04)
+
+
+## Crowdstrike
+
+[Installing CrowdStrike Falcon on Ubuntu](https://www.skynats.com/server-management/crowdstrike-falcon-ubuntu-installation/)
+
+systemctl status falcon-sensor
+
+
