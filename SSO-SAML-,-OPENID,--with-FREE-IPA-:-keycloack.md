@@ -68,8 +68,8 @@ PeopleForce
 [JIRA with Keycloak , JIT](https://wiki.resolution.de/doc/saml-sso/latest/all/setup-guides-for-saml-sso/keycloak/keycloak-with-just-in-time-provisioning)
 
 Oracle OCI JIT
-[Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains](Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains)
 
+[[Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains](Extend keycloak SSO integration with SAML JIT (Just in time provisioning) for IAM domains)](https://blogs.oracle.com/coretec/post/extend-keycloak-sso-integration-with-saml-jit-just-in-time-provisioning-for-iam-domains)
 
 # Zabbix
 
