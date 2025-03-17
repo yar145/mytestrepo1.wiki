@@ -513,4 +513,13 @@ exit 0
 [Избирательная маршрутизация в OpenVPN](https://secfall.com/izbiratelnaya-marshrutizatsiya-v-openvpn/)
 
 
+## PLUGINS
+proxies OpenVPN plugin functions requests to python module
+[openvpn-plugin-python-proxy](https://github.com/aborche/openvpn-plugin-python-proxy)
+
+Plug-in embedding Python to OpenVPN. Allows to execute Python code without blocking main OpenVPN I/O process.
+Use OpenVPN management interface to get notifications about connections and process them without blocking OpenVPN main thread.
+[ openvpn-python](https://github.com/greendev5/openvpn-python)
+
+
 
