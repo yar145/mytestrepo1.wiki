@@ -13,3 +13,6 @@ Attempt to update device with changes to the currently active connection made si
 
 Настройки sysctl.conf для усиление безопасности в Linux
 [Настройки sysctl.conf для усиление безопасности в Linux](https://g-soft.info/articles/2387/nastroyki-sysctl-conf-dlya-usilenie-bezopasnosti-v-linux/)
+
+# GRE IPIP
+[Настройка туннелей GRE и IPIP в Debian и Ubuntu](https://interface31.ru/tech_it/2021/09/nastroyka-tunneley-gre-i-ipip-v-debian-i-ubuntu.html)
