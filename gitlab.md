@@ -9,22 +9,25 @@
 ## Use SSH keys to communicate with GitLab
 
 [Use SSH keys to communicate with GitLab](https://docs.gitlab.com/ee/user/ssh.html)
-yar@ysobolevsky:~/Downloads/gitlab/test1910$ cat ~/.ssh/config 
-Host 195.182.194.209
+~/Downloads/gitlab/test1910$ cat ~/.ssh/config 
+Host 1.1.1.2
      KexAlgorithms +diffie-hellman-group-exchange-sha1
      KexAlgorithms +diffie-hellman-group14-sha1
-Host 195.182.194.22
+Host 1.2.4.22
      KexAlgorithms +diffie-hellman-group-exchange-sha1
      KexAlgorithms +diffie-hellman-group14-sha1
-Host 194.44.38.24
+Host 1.4.8.4
 	KexAlgorithms +diffie-hellman-group-exchange-sha1
 	KexAlgorithms +diffie-hellman-group14-sha1
 	KexAlgorithms +diffie-hellman-group1-sha1
 Ciphers aes256-ctr,aes128-ctr,aes256-cbc,aes128-cbc,3des-cbc
 
-Host root.git.dev.kendoo.com
-  Hostname git.dev.kendoo.com
+Host root.t.d.om
+  Hostname t.d.om
   PreferredAuthentications publickey
-  IdentityFile ~/.ssh/gitboongo
+  IdentityFile ~/.ssh/
 
-git push  -v git@root.git.dev.kendoo.com:test/test1910.git master:main --tags
+git push  -v git@r.t.d.om:test/test1910.git master:main --tags
+
+[Integrate LDAP with GitLab](https://docs.gitlab.com/administration/auth/ldap/)
+
