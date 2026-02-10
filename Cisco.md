@@ -4,7 +4,7 @@
 
 [How to Configure WAN MACsec and MKA Support Enhancements  Configuring MKA](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/macsec/configuration/xe-16-7/macsec-xe-16-7-book/wan-macsec-mka-support-enhance.html)
 
-[Troubleshoot MACsec on Catalyst 9000]https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/216849-troubleshoot-macsec-on-catalyst-9000.html
+[Troubleshoot MACsec on Catalyst 9000][https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/216849-troubleshoot-macsec-on-catalyst-9000.html]
 
 [Security Configuration Guide, Cisco IOS XE 17.13.x (Catalyst 9200 Switches)]https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-13/configuration_guide/sec/b_1713_sec_9200_cg/macsec_encryption.html
 
