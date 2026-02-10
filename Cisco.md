@@ -4,6 +4,10 @@
 
 [How to Configure WAN MACsec and MKA Support Enhancements  Configuring MKA](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/macsec/configuration/xe-16-7/macsec-xe-16-7-book/wan-macsec-mka-support-enhance.html)
 
+[Troubleshoot MACsec on Catalyst 9000](Troubleshoot MACsec on Catalyst 9000)
+
+[Security Configuration Guide, Cisco IOS XE 17.13.x (Catalyst 9200 Switches)](Security Configuration Guide, Cisco IOS XE 17.13.x (Catalyst 9200 Switches))
+
 # ECMP load-balancing 
 
 [How to ECMP load-balancing for CISCO? (ECMP Hashing)](https://createnetech.tistory.com/51)
