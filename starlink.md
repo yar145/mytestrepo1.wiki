@@ -12,3 +12,4 @@
 
 [How To Power Starlink Satellite Internet on 12 Volt DC – Updated 2023](https://www.outsidenomad.com/how-to-power-starlink-satellite-internet-on-12-volt-dc/)
 
+[Easy Plug And Play 12V DC Power Supply For Starlink Roam](https://www.dishytech.com/tutorial-12v-dc-power-supply-for-starlink-rv/)
