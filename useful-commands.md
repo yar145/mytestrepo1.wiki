@@ -1,3 +1,9 @@
+
+way to intercept interprocess communication in Unix/Linux
+strace -ewrite -p $PID
+strace -ewrite -p $PID 2>&1 | grep "write(1"
+
+
 obtain a list of deleted files which are still held open by applications:
 
 lsof | egrep "deleted|COMMAND"
